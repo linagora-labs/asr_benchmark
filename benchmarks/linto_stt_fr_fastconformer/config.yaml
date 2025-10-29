@@ -4,12 +4,14 @@ input_audios_paths: nemo_dataset/converted_audios/%n_%s
 compute_rtf: False
 plot_monitoring: False
 skip_errors: False
-save_alignments: False
+save_alignments: True
+save_predictions: False
 
 benchmarks:
   - backend: nemo
     model: 
     - nvidia/canary-1b
+    - nvidia/canary-180m-flash
     batch_size: 8
   - backend: nemo
     model: 
