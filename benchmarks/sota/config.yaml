@@ -222,3 +222,40 @@ benchmarks:
     prompt: "Transcribe the following speech segment in French into French text.\n\nFollow these specific instructions for formatting the answer:\n* Only output the transcription, with no newlines.\n* When transcribing numbers, write the digits, i.e. write 1.7 and not one point seven, and write 3 instead of three."
     extra_args: --max-model-len 4096
     concurrency: 128
+
+  # --- Added on 2026-11-28 from the Open ASR Leaderboard (open models with French), not run yet ---
+  # Phi-4-multimodal: speech through its LoRA adapter (speech-lora/ of the repository), which vLLM
+  # needs as a local folder: hf download microsoft/Phi-4-multimodal-instruct --local-dir ~/models/Phi-4-multimodal-instruct
+  - backend: vllm
+    model: /home/jlouradour/models/Phi-4-multimodal-instruct
+    served_model_name: microsoft/Phi-4-multimodal-instruct
+    trust_remote_code: true
+    port: 8124
+    endpoint: chat
+    prompt: Transcribe the audio to text.
+    extra_args: --max-model-len 4096 --enable-lora --max-lora-rank 320 --lora-modules speech=/home/jlouradour/models/Phi-4-multimodal-instruct/speech-lora
+    request_model: speech
+  # A Parakeet-TDT-0.6B-v3 fine-tune (25 European languages, language detected), in its Transformers
+  # version: its .nemo has an extra "clean mode" module that NeMo cannot load
+  - backend: transformers-parakeet
+    model: FluidVoice-Labs/fluid-speech-pro
+    processor: FluidVoice-Labs/fluid-speech-pro
+    batch_size: 64
+  # NeMo RNNT model of 8 European languages (language detected)
+  - backend: nemo
+    model: qvac/TranscribePsy-250M-EU-sub
+    batch_size: 64
+  # Meta Omnilingual ASR (LLM variant), language hint "fr". Needs Transformers from source (not in a
+  # release on 2026-11-28): pip install git+https://github.com/huggingface/transformers
+  - backend: transformers-transcription-request
+    model: hf-audio/omniasr-llm-7b-v2
+    language: fr
+  # Remote code, needs transformers>=5.19,<5.23 (TRANSFORMERS=5.22.0 with run_sota_dgx.sh); default
+  # instruction of the processor; the language is not an argument (it is detected)
+  - backend: transformers-transcription-request
+    model: salesforce-sovereign-intelligence/SOV-Transcribe-1
+    trust_remote_code: true
+    language_argument: false
+  # Non-autoregressive, remote code; the card requires flash_attention_2 (flash-attn 2.8.3)
+  - backend: granite-speech-nar
+    model: ibm-granite/granite-speech-4.1-2b-nar

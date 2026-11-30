@@ -43,7 +43,7 @@ class TransformersParakeetModel(Model):
                                     shape[1], model.config.ternary_group_size)
             state[f"{name}.weight"] = weight.reshape(shape)
         missing, unexpected = model.load_state_dict(state, strict=False)
-        unexpected = [k for k in unexpected if not k.startswith("vad_head.")]
+        unexpected = [k for k in unexpected if not k.startswith(tuple(self.config['ignore_weights']))]
         if missing or unexpected:
             raise RuntimeError(f"{repo}: missing weights {missing}, unexpected weights {unexpected}")
         self.dtype = getattr(torch, self.config['dtype'])
@@ -75,6 +75,9 @@ class TransformersParakeetModel(Model):
         config["dtype"] = config.get("dtype", "float32")
         config["batch_size"] = int(config.get("batch_size", 16))
         config["processor"] = config.get("processor", "nvidia/parakeet-tdt-0.6b-v3")
+        # Weights of the checkpoint that are not part of ParakeetForTDT: moondream's VAD head,
+        # FluidVoice's optional "clean mode" module
+        config["ignore_weights"] = list(config.get("ignore_weights", ["vad_head.", "clean_mode."]))
         return super().add_defaults_to_config(config)
 
     def get_folder_name(self):

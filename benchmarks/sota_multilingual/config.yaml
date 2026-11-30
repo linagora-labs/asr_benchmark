@@ -236,3 +236,34 @@ benchmarks:
     - large-v3
     - large-v3-turbo
     precision: float16
+
+  # --- Added on 2026-11-28 from the Open ASR Leaderboard, not run yet (see benchmarks/sota/config.yaml) ---
+  - backend: vllm
+    model: /home/jlouradour/models/Phi-4-multimodal-instruct
+    served_model_name: microsoft/Phi-4-multimodal-instruct
+    trust_remote_code: true
+    port: 8124
+    endpoint: chat
+    prompt: Transcribe the audio to text.
+    extra_args: --max-model-len 4096 --enable-lora --max-lora-rank 320 --lora-modules speech=/home/jlouradour/models/Phi-4-multimodal-instruct/speech-lora
+    request_model: speech
+    languages: [en, it, de, es, pt]  # audio languages of the card (also fr, zh, ja)
+  - backend: transformers-parakeet
+    model: FluidVoice-Labs/fluid-speech-pro  # 25 European languages
+    processor: FluidVoice-Labs/fluid-speech-pro
+    batch_size: 16
+    languages: *european
+  - backend: nemo
+    model: qvac/TranscribePsy-250M-EU-sub  # nl, en, fr, de, it, pl, pt, es
+    batch_size: 64
+    languages: *european
+  - backend: transformers-transcription-request
+    model: hf-audio/omniasr-llm-7b-v2  # 1,600+ languages, Arabic included
+  - backend: transformers-transcription-request
+    model: salesforce-sovereign-intelligence/SOV-Transcribe-1  # en, fr, de, es, it, pt, nl
+    trust_remote_code: true
+    language_argument: false
+    languages: *european
+  - backend: granite-speech-nar
+    model: ibm-granite/granite-speech-4.1-2b-nar
+    languages: [en, de, es, pt]  # and fr

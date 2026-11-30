@@ -32,6 +32,9 @@ class NemoModel(Model):
 
     def __init__(self, config) -> None:
         model_type = nemo_asr.models.EncDecCTCModelBPE
+        # True when the name says nothing about the model class: the class of the checkpoint is then
+        # taken as it is (e.g. qvac/TranscribePsy-250M-EU-sub, an RNNT model)
+        self.model_type_guessed = False
         if "nemotron-3.5-asr" in config['model'] or "nemotron-labs-unified-asr" in config['model']:
             # Language-ID prompt-conditioned RNNT: cache-aware streaming (nvidia/nemotron-3.5-asr-streaming-0.6b)
             # or unified offline/streaming (nvidia/nemotron-labs-unified-asr-0.6b, full context by default).
@@ -44,6 +47,8 @@ class NemoModel(Model):
             model_type = nemo_asr.models.EncDecRNNTBPEModel
         elif "canary" in config['model']:
             model_type = nemo_asr.models.EncDecMultiTaskModel
+        else:
+            self.model_type_guessed = True
         self.model_type = model_type
         self.is_prompt_model = model_type is getattr(nemo_asr.models, "EncDecRNNTBPEModelWithPrompt", None)
         super().__init__(config)
@@ -57,6 +62,9 @@ class NemoModel(Model):
             self.model = nemo_asr.models.ASRModel.restore_from(self.config['model'], map_location=self.config['device'])
         else:
             self.model = nemo_asr.models.ASRModel.from_pretrained(model_name=self.config['model'], map_location=self.config['device'])
+        if self.model_type != type(self.model) and self.model_type_guessed:
+            self.model_type = type(self.model)
+            self.is_prompt_model = self.model_type is getattr(nemo_asr.models, "EncDecRNNTBPEModelWithPrompt", None)
         if self.model_type != type(self.model):
             raise ValueError(f"Model type mismatch {self.model_type} != {type(self.model)} for model {self.config['model']}")
         if self.config.get("ngram_model", None):

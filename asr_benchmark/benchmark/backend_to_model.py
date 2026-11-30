@@ -67,6 +67,12 @@ def get_model(config):
     elif backend == "kyutai-stt":
         import asr_benchmark.benchmark.interfaces_kyutai as interfaces_kyutai
         model = interfaces_kyutai.KyutaiSTTModel(config)
+    elif backend == "transformers-transcription-request":
+        import asr_benchmark.benchmark.interfaces_transcription_request as interfaces_transcription_request
+        model = interfaces_transcription_request.TranscriptionRequestModel(config)
+    elif backend == "granite-speech-nar":
+        import asr_benchmark.benchmark.interfaces_transcription_request as interfaces_transcription_request
+        model = interfaces_transcription_request.GraniteSpeechNarModel(config)
     elif backend == "hojo-asr":
         import asr_benchmark.benchmark.interfaces_hojo as interfaces_hojo
         model = interfaces_hojo.HojoASRModel(config)
