@@ -57,7 +57,9 @@ DATASETS = {
     "MLS_Facebook_french": dict(nemo=f"{NEMO}/Multilingual_LibriSpeech/test.jsonl"),
     "Voxpopuli": dict(nemo=f"{NEMO}/VoxPopuli/test.jsonl", normalize=normalize_numbers),
     "SUMM-RE": dict(nemo=f"{NEMO}/SUMM-RE/test.jsonl"),
-    "YouTubeFr_split6": dict(nemo=f"{NEMO}/YouTubeFr/test_split6.jsonl", normalize=normalize_youtube),
+    # private: the manifest with the texts goes to manifests/private/ (git-ignored), the tracked one
+    # keeps the segments without their text
+    "YouTubeFr_split6": dict(nemo=f"{NEMO}/YouTubeFr/test_split6.jsonl", normalize=normalize_youtube, private=True),
     # Only the wav conversions are on the DGX
     "TEDX_fr": dict(kaldi=f"{KALDI}/Multilingual_TEDx/casepunc/test", audio=f"{DATA}/converted_audios/transcript/fr/Multilingual_TEDx"),
     "FLEURS": dict(nemo=f"{NEMO}/FLEURS/test.jsonl"),
@@ -168,6 +170,12 @@ if __name__ == "__main__":
         if empty:
             logger.info(f"{name}: {len(empty)} segments without reference removed")
             rows = [row for row in rows if row["text"]]
+        if conf.get("private"):
+            (args.output_folder / "private").mkdir(exist_ok=True)
+            with open(args.output_folder / "private" / f"{name}.jsonl", "w", encoding="utf-8") as f:
+                for row in rows:
+                    f.write(json.dumps(row, ensure_ascii=False) + "\n")
+            rows = [{k: v for k, v in row.items() if k != "text"} for row in rows]
         with open(args.output_folder / f"{name}.jsonl", "w", encoding="utf-8") as f:
             for row in rows:
                 f.write(json.dumps(row, ensure_ascii=False) + "\n")

@@ -173,6 +173,11 @@ benchmarks/contextual_biasing/results_*/*_cb-vidal*/predictions/
 benchmarks/contextual_biasing/results_*/*_cb-theriaque*/predictions/
 benchmarks/contextual_biasing/results_*/*/*/LibriSpeech_test-clean.json
 benchmarks/contextual_biasing/results_*/vllm_Luciole-*/
+# Files that cannot be published
+benchmarks/**/private/
+benchmarks/*/results*/*/predictions/YouTubeFr*
+benchmarks/contextual_biasing/lists/pxslu/drugs_vidal.txt
+benchmarks/contextual_biasing/lists/pxslu/drugs_theriaque.txt
 
 dev/
 out*/

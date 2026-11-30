@@ -85,7 +85,7 @@ def rescore(pred_file, rows, missing, dry_run):
 
     lines = []
     for key, score in new.items():
-        if key != KEY and isinstance(score, dict):
+        if key != KEY and isinstance(score, dict) and "wer" in score:
             before = old.get(key, {}).get("wer")
             if before is None or abs(before - score["wer"]) > 0.005:
                 lines.append(f"{exp.name}  {dataset}  {key}: {before if before is None else round(before, 2)} -> {score['wer']:.2f}")

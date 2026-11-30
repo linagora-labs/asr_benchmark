@@ -96,5 +96,11 @@
             31.358,
             38.112
         ]
+    },
+    "outputs": {
+        "empty": 138,
+        "filled": 494,
+        "uppercase": 351,
+        "punctuation": 311
     }
 }

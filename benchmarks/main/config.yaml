@@ -19,7 +19,7 @@
 # runs the backend it has the dependencies for -- but keep skip_errors: False
 # in mind: a pass aborts when it reaches a backend it cannot import, so put the
 # backend you want first, or set skip_errors: True to sweep through all three.
-input_manifest: benchmarks/linto_stt_fr_fastconformer/manifest.jsonl
+input_manifest: benchmarks/linto_stt_fr_fastconformer/private/manifest.jsonl
 output_folder: benchmarks/main/local_bench
 # Long folder names (dtype, decoding params...): the results were produced with them.
 full_name: True

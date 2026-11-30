@@ -15,6 +15,7 @@ import asr_benchmark.utils.benchmark as utils
 from asr_benchmark.benchmark import contextual_biasing
 from asr_benchmark.benchmark.backend_to_model import get_model
 from asr_benchmark.utils import logger
+from asr_benchmark.utils.prediction_counts import OUTPUTS_KEY, output_counts
 from ssak.utils.wer import compute_wer
 from ssak.utils.monitoring import Monitoring
 
@@ -338,6 +339,7 @@ def score_dataset(data, language="fr", alignment_dir=None, dataset=None):
         wer_score["wer"] -= excess
         wer_score["ci95"] = bootstrap_ci(capped, wer_score["wer"])
         results[key] = wer_score
+    results[OUTPUTS_KEY] = output_counts(data)
     return results
 
 

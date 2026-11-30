@@ -18,7 +18,7 @@ datasets:
     ratio: 0.5
     min_duration: 4
   YouTubeFr_split6:
-    manifest: benchmarks/sota/manifests/YouTubeFr_split6.jsonl
+    manifest: benchmarks/sota/manifests/private/YouTubeFr_split6.jsonl
   FLEURS:
     manifest: benchmarks/sota/manifests/FLEURS.jsonl
 output_folder: benchmarks/sota/results

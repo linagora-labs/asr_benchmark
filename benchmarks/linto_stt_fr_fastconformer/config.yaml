@@ -1,4 +1,4 @@
-input_manifest: benchmarks/linto_stt_fr_fastconformer/manifest.jsonl
+input_manifest: benchmarks/linto_stt_fr_fastconformer/private/manifest.jsonl
 output_folder: benchmarks/linto_stt_fr_fastconformer/local_bench
 # Long folder names (dtype, decoding params...): the results were produced with them.
 full_name: True

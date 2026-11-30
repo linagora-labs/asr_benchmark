@@ -1,10 +1,13 @@
 """Write the segments selected by the `datasets` of a config in a manifest.
 
     python tools/select_manifest.py benchmarks/sota/config.yaml benchmarks/sota/manifest.jsonl
+
+The segments of the datasets whose manifest is in a `private/` folder are written without their text.
 """
 import argparse
 import collections
 import json
+from pathlib import Path
 
 import yaml
 
@@ -19,6 +22,8 @@ if __name__ == "__main__":
     config = yaml.safe_load(open(args.config, encoding="utf-8"))
     durations = {k: config[k] for k in ("min_duration", "max_duration") if k in config}
     rows = select_datasets(config["datasets"], **durations)
+    private = {name for name, conf in config["datasets"].items() if "private" in Path(conf["manifest"]).parts}
+    rows = [{k: v for k, v in row.items() if k != "text" or row["name"] not in private} for row in rows]
     with open(args.output_manifest, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
     for name, n in collections.Counter(row["name"] for row in rows).items():

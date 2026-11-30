@@ -24,6 +24,9 @@ from pathlib import Path
 
 from cards import build_cards
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from asr_benchmark.utils.prediction_counts import OUTPUTS_KEY, output_counts  # noqa: E402
+
 HERE = Path(__file__).parent
 REPO_URL = "https://github.com/linagora-labs/asr_benchmark"
 SITE_URL = "https://linagora-labs.github.io/asr_benchmark/"
@@ -105,8 +108,6 @@ LANGUAGE_NAMES = {"en": "English", "fr": "French", "de": "German", "it": "Italia
                   "nl": "Dutch", "ar": "Arabic"}
 METRICS = [metric + suffix for metric in ("wer", "cer") for suffix in ("_nocasepunc", "_nopunc", "_nocase", "")]
 EMPTY_WARNING = 0.01  # share of empty outputs from which the model gets a caveat
-SPECIAL_TOKEN = re.compile(r"<\|[^|]*\|>")
-PUNCTUATION = re.compile(r"[.,?!;:]")
 
 
 def dataset_info(stem):
@@ -190,13 +191,12 @@ def language_control(name, languages):
     return "?"
 
 
-def output_counts(pred_file):
-    """[empty outputs (no letter or digit left once the special tokens <|...|> are removed), other
-    outputs, those with an uppercase letter, those with a punctuation mark]"""
-    texts = [SPECIAL_TOKEN.sub("", row.get("prediction") or "") for row in json.loads(pred_file.read_text(encoding="utf-8")).values()]
-    filled = [t for t in texts if any(c.isalnum() for c in t)]
-    return [len(texts) - len(filled), len(filled), sum(any(c.isupper() for c in t) for t in filled),
-            sum(bool(PUNCTUATION.search(t)) for t in filled)]
+def run_output_counts(perf, pred_file):
+    """Output counts of a test set (see asr_benchmark/utils/prediction_counts.py): from the predictions when
+    they are here, else those stored in the performances; None without either."""
+    if pred_file.exists():
+        return output_counts(json.loads(pred_file.read_text(encoding="utf-8")))
+    return perf.get(OUTPUTS_KEY)
 
 
 def empty_note(scores):
@@ -250,11 +250,10 @@ def model_entry(exp, rtf_results=None, info_from=None):
         }
         scores[perf_file.stem]["n"] = perf.get("num_data")
         scores[perf_file.stem]["seconds"] = perf.get("duration")
-        pred_file = exp / "predictions" / perf_file.name
-        if pred_file.exists():
-            empty, *counts = output_counts(pred_file)
-            scores[perf_file.stem]["empty"] = empty
-            outputs = [a + b for a, b in zip(outputs, counts)]
+        counts = run_output_counts(perf, exp / "predictions" / perf_file.name)
+        if counts:
+            scores[perf_file.stem]["empty"] = counts["empty"]
+            outputs = [a + counts[k] for a, k in zip(outputs, ("filled", "uppercase", "punctuation"))]
     return {
         "id": exp.name,
         "model": name,

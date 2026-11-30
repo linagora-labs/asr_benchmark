@@ -96,5 +96,11 @@
             10.424,
             12.305
         ]
+    },
+    "outputs": {
+        "empty": 7,
+        "filled": 625,
+        "uppercase": 564,
+        "punctuation": 583
     }
 }
