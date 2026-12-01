@@ -6,6 +6,8 @@ Toolkit to benchmark various speech recognition APIs (NeMo, Whisper...) and visu
 
 A suggestion, a question, or a competitive model to add? Please open an [issue on GitHub](https://github.com/linagora-labs/asr_benchmark/issues).
 
+For audio language models on other tasks than speech recognition (speech translation, spoken question answering, audio understanding...), see the [Open French-Centric Audio LLM Leaderboard](https://openllm-france.github.io/AudioBench/).
+
 ## How to bench
 
 ```
