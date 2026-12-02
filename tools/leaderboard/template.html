@@ -65,6 +65,7 @@
   small { font-size: 11px; opacity: .75; }
   .notes { margin-top: 20px; font-size: 14px; }
   #meta .logo img { height: 22px; width: auto; vertical-align: -6px; }
+  .fn { text-decoration: none; font-weight: 600; cursor: help; }  /* sign referring to a note (Common Voice) */
   #ranks { margin: 12px 0 0; } #symbols { margin: 6px 0 0; color: var(--muted); }
   /* Tabs drawn as folder tabs: the others grey and raised on hover, the current one joined to the page */
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; margin-top: 24px; border-bottom: 2px solid var(--accent); }
@@ -175,6 +176,7 @@
   <div class="notes muted" id="chart-notes"></div>
   </section>
 
+  <p class="notes muted" id="common-voice-note" hidden></p>
   <div class="note-groups muted" id="notes"></div>
   </section>
 
@@ -260,8 +262,15 @@ const halfWidth = r => r && r.ci95 ? (r.ci95[1] - r.ci95[0]) / 2 : null;
 // with them: they are left out of these modes.
 const scored = d => (multi() ? DATA.multilingual : DATA).models.some(m => result(m, d));
 
-// All the test sets of a language (or of the Multilingual tab, but those of UNSELECTED) are selected by default.
+// All the test sets of a language (or of the Multilingual tab, but those of UNSELECTED) are selected by default,
+// except Common Voice (see the note on Common Voice).
 const UNSELECTED = new Set(["ar"]);  // languages not selected by default in the Multilingual tab
+const isCommonVoice = d => /^CommonVoice/.test(d.id);
+// Sign after Common Voice in the French and Multilingual ASR tabs, referring to its note (a link where it is not in a button or a sortable header)
+const CV_NOTE = "Not selected at first: see the note on Common Voice at the bottom of the page";
+const cvSign = (link = true) => link ? ` <a class="fn" href="#common-voice-note" title="${CV_NOTE}">†</a>`
+  : `<span class="fn" title="${CV_NOTE}">†</span>`;
+const cvMark = (d, link) => isCommonVoice(d) ? cvSign(link) : "";  // French and Multilingual ASR tabs, where the note is
 function selectLanguage(lang) {
   state.language = lang;
   selectDatasets();
@@ -273,9 +282,10 @@ const PRESETS = [["no-read", "no read speech", d => !d.read, "speech that is not
 const selections = {};
 function selectDatasets() {
   const view = multi() ? "#multilingual" : state.language;
-  state.selected = selections[view] ||= new Set(shownDatasets().filter(d => !(multi() && UNSELECTED.has(d.language))).map(d => d.id));
+  state.selected = selections[view] ||= new Set(shownDatasets()
+    .filter(d => !(multi() && UNSELECTED.has(d.language)) && !isCommonVoice(d)).map(d => d.id));
   if (!shownDatasets().some(d => d.id === state.sort)) state.sort = state.sort === "rank" || state.sort in { params: 1, rtfx: 1 } ? state.sort : null;
-  const button = d => `<button data-id="${esc(d.id)}" aria-pressed="${state.selected.has(d.id)}">${esc(d.name)}</button>`;
+  const button = d => `<button data-id="${esc(d.id)}" aria-pressed="${state.selected.has(d.id)}">${esc(d.name)}${cvMark(d, false)}</button>`;
   // Multilingual tab: one row per language, starting with a button that toggles the whole language
   const languagesShown = [...new Set(shownDatasets().map(d => d.language))];
   document.getElementById("datasets").innerHTML = multi()
@@ -529,7 +539,7 @@ function render() {
       `${sorted ? "▲ " : ""}${label}<br><small>${sub}</small></th>`;
   };
   const languages = multi() ? [...new Set(datasets.map(d => d.language))] : [];
-  const datasetHeads = datasets.map(d => th(d.id, esc(d.name),
+  const datasetHeads = datasets.map(d => th(d.id, esc(d.name) + cvMark(d, false),
       (d.speech ? `<i>${esc(d.speech)}</i><br>` : "") + (d.hours != null ? f1(d.hours) + " h" : ""), `${multi() ? languageName(d.language) + ": " : ""}${d.domain}${multi() && d.selection ? ` (${d.selection})` : ""}. Sort by this test set`, " score" + startClass(d), "")).join("");
   const head = `<tr><th${span}>#</th><th${span}>Model</th>${th("", "Average", `${datasets.length} test sets`, "Sort by the average", " score")}` +
     th("rank", "Avg rank", `${datasets.length} test sets`, "Sort by the average rank", " score") +
@@ -837,6 +847,14 @@ function renderNotes() {
       `Results and configuration: <a href="${DATA.repo}/tree/main/${folder}">${folder}</a>. Raw data: <a href="leaderboard.json">leaderboard.json</a>.`,
     ],
   };
+  const cvNote = document.getElementById("common-voice-note");
+  cvNote.hidden = false;
+  cvNote.innerHTML = `† <b>Common Voice</b> is evaluated, but not selected at first, so it does not count in the averages. ` +
+    `Its train, dev and test splits are generated again for each release, without keeping those of the previous releases ` +
+    `(<a href="https://discourse.mozilla.org/t/how-are-the-dev-test-train-datasets-split/36381/4">Common Voice forum</a>). ` +
+    `The test utterances used here (release 22.0) may then be in the training data of other releases, hence of the models trained on them, ` +
+    `which would favor these models. For the same reason, dropping Common Voice from the average was proposed for the ` +
+    `<a href="https://huggingface.co/spaces/hf-audio/open_asr_leaderboard/discussions/14">Open ASR Leaderboard</a>.`;
   document.getElementById("notes").innerHTML = Object.entries(groups).map(([title, items]) =>
     `<div><h3>${title}</h3><ul>${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
 }
