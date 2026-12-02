@@ -190,7 +190,7 @@ benchmarks:
     language: en
   # Luciole-1B-Audio-1.0: NeMo SALM (Parakeet encoder + Luciole-1B LLM) served by vLLM
   # with the SALM plugin of the NeMo fork of its model card (linagora-labs/NeMo, branch
-  # luciole-1b-vllm-nemotron-fix): run_sota_dgx.sh salm, NEMO_FORK set to its clone.
+  # luciole-1b-vllm-nemotron-fix), installed in the vLLM environment.
   # Prompt of the model card; no biasing mechanism.
   - backend: vllm
     model: OpenLLM-France/Luciole-1B-Audio-1.0

@@ -65,8 +65,8 @@ def check_if_benched(output_folder, input_file, config, debug):
         data[dataset] = sorted(data[dataset], key=lambda x: x['id'])
     return data, benched
 
-# The host user's home too: in a docker container (tools/run_sota_dgx.sh), HOME is not the
-# host user's, who passes it as HOST_HOME
+# The host user's home too: in a docker container, HOME is not the host user's, who passes it
+# as HOST_HOME
 HOMES = sorted({h.rstrip("/") for h in (os.path.expanduser("~"), os.environ.get("HOST_HOME", "")) if h.rstrip("/")},
                key=len, reverse=True)
 

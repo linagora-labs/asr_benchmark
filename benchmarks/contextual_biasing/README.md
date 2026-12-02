@@ -271,8 +271,9 @@ it processes them at about real time or slower.
 
 The manifests (`manifests/*.jsonl`) and the redistributable PxSLU lists
 (`lists/pxslu/`) are in git: to run the benchmark, only the audio is needed (paths
-relative to `AUDIO_FOLDER`), plus the LibriSpeech lists (230 MB, not in git: run
-`prepare_librispeech.py`). The runs with the `vidal` and `theriaque` lists need these
+relative to `AUDIO_FOLDER`). The LibriSpeech lists (226 MB) are not in git: the benchmark
+and the scoring download them from fbai-speech (at a fixed commit) and write them to
+`lists/librispeech/` the first time they are needed. The runs with the `vidal` and `theriaque` lists need these
 private lists. To rebuild everything, where the audio is (e.g. on the DGX machines,
 under `/home/data/audio`):
 
@@ -284,11 +285,9 @@ uv run python tools/contextual_biasing/prepare_pxslu.py \
     --pxslu_dir /home/data/audio/raw/transcript/fr/PxSLU \
     --drug_lists_dir <folder of drug_PxSLU.txt, drug_vidal.txt, drug_theriaque.txt> \
     --bdpm_dir bdpm
-# LibriSpeech
-git clone --depth 1 https://github.com/facebookresearch/fbai-speech /tmp/fbai-speech
+# LibriSpeech (lists downloaded from fbai-speech; --biasing_dir for a local clone of its is21_deep_bias/)
 uv run python tools/contextual_biasing/prepare_librispeech.py \
-    --librispeech_dir /home/data/audio/raw/transcript/en/LIBRISPEECH/LibriSpeech \
-    --biasing_dir /tmp/fbai-speech/is21_deep_bias
+    --librispeech_dir /home/data/audio/raw/transcript/en/LIBRISPEECH/LibriSpeech
 # Contextual Earnings-22 (writes the audio of the parquet files to <dataset_dir>/wav/)
 hf download argmaxinc/contextual-earnings22 --repo-type dataset \
     --local-dir /home/data/audio/raw/transcript/en/ContextualEarnings22

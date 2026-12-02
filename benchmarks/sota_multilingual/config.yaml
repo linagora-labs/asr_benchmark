@@ -1,7 +1,6 @@
 # FLEURS (en, nl, it, de, es, pt, ar), Multilingual TEDx (it, de, es, pt, ar), VoxPopuli (en, nl), test sets
 # (segments of 30 s at most), and 10% of CommonVoice en: 3 test sets in English, 2 in the other languages.
 # Manifests: python tools/build_manifests.py --benchmark sota_multilingual
-# On the DGX: tools/run_sota_dgx.sh PART -c benchmarks/sota_multilingual/config.yaml
 # Each dataset has its `language`: the model switches to it (language, and `prompts` of the
 # entry) before transcribing the dataset, without being reloaded, and the scoring uses it
 # (text normalization of ssak). `languages` (per
@@ -136,8 +135,8 @@ benchmarks:
     model: CohereLabs/cohere-transcribe-03-2026
     trust_remote_code: true
     port: 8115
-  # Needs vLLM >= 0.31, server started apart: tools/serve_salm_nvcr_dgx.sh MODEL 8118 EXTRA_ARGS
-  # --trust-remote-code, then the benchmark with --force
+  # Needs vLLM >= 0.31; its server is started apart (launch: false), on port 8118 with the
+  # extra_args below and --trust-remote-code
   - backend: vllm
     model: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
     launch: false

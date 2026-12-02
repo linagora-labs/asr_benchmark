@@ -179,6 +179,9 @@ benchmarks/*/results*/*/predictions/YouTubeFr*
 benchmarks/contextual_biasing/lists/pxslu/drugs_vidal.txt
 benchmarks/contextual_biasing/lists/pxslu/drugs_theriaque.txt
 
+# Too large (226 MB), written when needed (asr_benchmark/benchmark/contextual_biasing.py)
+benchmarks/contextual_biasing/lists/librispeech/
+
 dev/
 out*/
 out*

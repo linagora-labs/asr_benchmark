@@ -19,11 +19,13 @@ Outputs:
 - manifests/LibriSpeech_<split>.jsonl: one row per utterance, with one list
   variant per N (named after N) and the rare words as targets.
 
-Usage:
-    git clone --depth 1 https://github.com/facebookresearch/fbai-speech
+The lists are not versioned (226 MB): the benchmark and the scoring write them when they
+are missing (asr_benchmark/benchmark/contextual_biasing.py, downloaded from fbai-speech at
+a fixed commit). This script is only needed to build the manifests again.
+
+Usage (without --biasing_dir, the lists are downloaded):
     python tools/contextual_biasing/prepare_librispeech.py \\
         --librispeech_dir /home/data/audio/raw/transcript/en/LIBRISPEECH/LibriSpeech \\
-        --biasing_dir fbai-speech/is21_deep_bias \\
         --output_dir benchmarks/contextual_biasing
 """
 
@@ -33,15 +35,7 @@ from pathlib import Path
 
 import soundfile
 
-
-def read_biasing_tsv(path):
-    """{utterance id: (text, rare words, biasing list)}"""
-    out = {}
-    with open(path, "r", encoding="utf-8") as f:
-        for line in f:
-            utt, text, rare, biasing = line.rstrip("\n").split("\t")
-            out[utt] = (text, json.loads(rare), json.loads(biasing))
-    return out
+from asr_benchmark.benchmark.contextual_biasing import write_librispeech_lists
 
 
 def read_transcripts(split_dir):
@@ -58,7 +52,8 @@ def read_transcripts(split_dir):
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--librispeech_dir", required=True, help="LibriSpeech folder (test-clean/, test-other/)")
-    parser.add_argument("--biasing_dir", required=True, help="is21_deep_bias folder of fbai-speech")
+    parser.add_argument("--biasing_dir", default=None,
+                        help="is21_deep_bias folder of a clone of fbai-speech (default: downloaded)")
     parser.add_argument("--output_dir", default="benchmarks/contextual_biasing", help="Output folder")
     parser.add_argument("--audio_prefix", default="<AUDIO_FOLDER>/raw/transcript/en/LIBRISPEECH/LibriSpeech",
                         help="LibriSpeech folder written in the manifests")
@@ -71,31 +66,18 @@ def main():
     librispeech = Path(args.librispeech_dir)
     output = Path(args.output_dir)
     lists_dir = output / "lists" / "librispeech"
-    lists_dir.mkdir(parents=True, exist_ok=True)
     lists_ref = Path(args.lists_in_manifest_prefix) if args.lists_in_manifest_prefix else lists_dir
 
     for split in args.splits:
         transcripts = read_transcripts(librispeech / split)
-        rare_words = None
-        list_files = {}
-        for n in args.sizes:
-            biasing = read_biasing_tsv(Path(args.biasing_dir) / "ref" / f"{split}.biasing_{n}.tsv")
+        list_files, rare_name, read = write_librispeech_lists(lists_dir, split, args.sizes, args.biasing_dir)
+        for n, biasing in read.items():
             if set(biasing) != set(transcripts):
                 raise ValueError(f"{split}, N={n}: the utterances of the lists differ from the LibriSpeech folder")
-            rare = {utt: rare for utt, (_, rare, _) in biasing.items()}
-            if rare_words is None:
-                rare_words = rare
-            elif rare != rare_words:
-                raise ValueError(f"{split}, N={n}: rare words differ between list sizes")
-            list_file = lists_dir / f"{split}.biasing_{n}.json"
-            with open(list_file, "w", encoding="utf-8") as f:
-                json.dump({utt: terms for utt, (_, _, terms) in biasing.items()}, f, ensure_ascii=False)
-            list_files[str(n)] = list_file.name
             sizes = [len(terms) for _, _, terms in biasing.values()]
-            print(f"{split} N={n}: lists of {min(sizes)} to {max(sizes)} terms -> {list_file}")
-        rare_file = lists_dir / f"{split}.rare_words.json"
-        with open(rare_file, "w", encoding="utf-8") as f:
-            json.dump(rare_words, f, ensure_ascii=False)
+            print(f"{split} N={n}: lists of {min(sizes)} to {max(sizes)} terms -> {lists_dir / list_files[str(n)]}")
+        rare_words = {utt: rare for utt, (_, rare, _) in next(iter(read.values())).items()}
+        rare_file = lists_dir / rare_name
 
         rows = []
         for utt in sorted(transcripts):

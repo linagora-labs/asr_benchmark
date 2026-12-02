@@ -50,8 +50,10 @@ that a transcription looping on a term does not dominate the score (see the runa
 
 import json
 import logging
+import os
 import re
 import unicodedata
+import urllib.request
 from functools import lru_cache
 from pathlib import Path
 
@@ -94,6 +96,76 @@ def _dedup(terms):
     return out
 
 
+# Biasing lists of LibriSpeech (Le et al., Interspeech 2021, arXiv:2104.02194): TSV files of
+# facebookresearch/fbai-speech (folder is21_deep_bias, MIT licence), at its last commit (2021-04-09).
+# Too large to be versioned here (226 MB of JSON): written to lists/librispeech/ when missing.
+LIBRISPEECH_LISTS_URL = ("https://raw.githubusercontent.com/facebookresearch/fbai-speech/"
+                         "43cdb3ca9644a755d5c6cc55cbcc91132f85ed44/is21_deep_bias/ref")
+LIBRISPEECH_SPLITS = ("test-clean", "test-other")
+LIBRISPEECH_SIZES = (100, 500, 1000, 2000)
+_LIBRISPEECH_LIST_FILE = re.compile(r"^(test-clean|test-other)\.(biasing_\d+|rare_words)\.json$")
+
+
+def read_librispeech_tsv(split, n, biasing_dir=None):
+    """{utterance id: (text, rare words, biasing list)} of the LibriSpeech lists with `n` distractors:
+    <biasing_dir>/ref/<split>.biasing_<n>.tsv (a clone of fbai-speech/is21_deep_bias), downloaded
+    from LIBRISPEECH_LISTS_URL without `biasing_dir`."""
+    name = f"{split}.biasing_{n}.tsv"
+    if biasing_dir:
+        lines = (Path(biasing_dir) / "ref" / name).read_text(encoding="utf-8").splitlines()
+    else:
+        with urllib.request.urlopen(f"{LIBRISPEECH_LISTS_URL}/{name}", timeout=300) as response:
+            lines = response.read().decode("utf-8").splitlines()
+    out = {}
+    for line in lines:
+        utt, text, rare, biasing = line.split("\t")
+        out[utt] = (text, json.loads(rare), json.loads(biasing))
+    return out
+
+
+def write_librispeech_lists(lists_dir, split, sizes=LIBRISPEECH_SIZES, biasing_dir=None):
+    """Write <lists_dir>/<split>.biasing_<n>.json ({utterance id: biasing list}) for each n of `sizes`,
+    and <split>.rare_words.json ({utterance id: rare words of the reference}). Returns
+    ({n: file name}, rare words file name, {n: lists as read})."""
+    lists_dir = Path(lists_dir)
+    lists_dir.mkdir(parents=True, exist_ok=True)
+    rare_words, list_files, read = None, {}, {}
+    for n in sizes:
+        biasing = read[n] = read_librispeech_tsv(split, n, biasing_dir)
+        rare = {utt: rare for utt, (_, rare, _) in biasing.items()}
+        if rare_words is None:
+            rare_words = rare
+        elif rare != rare_words:
+            raise ValueError(f"{split}, N={n}: rare words differ between list sizes")
+        list_file = lists_dir / f"{split}.biasing_{n}.json"
+        _write_json(list_file, {utt: terms for utt, (_, _, terms) in biasing.items()})
+        list_files[str(n)] = list_file.name
+    rare_file = lists_dir / f"{split}.rare_words.json"
+    _write_json(rare_file, rare_words)
+    return list_files, rare_file.name, read
+
+
+def _write_json(path, data):
+    """Written under a temporary name, then renamed: processes that read the file (parallel
+    rescoring) never see it half written."""
+    tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+    with open(tmp, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False)
+    os.replace(tmp, path)
+
+
+def _build_missing_lists(path):
+    """Write the LibriSpeech lists when `path` is one of their files (lists/librispeech/), downloaded
+    from fbai-speech. Returns True when written."""
+    match = _LIBRISPEECH_LIST_FILE.match(path.name)
+    if not match or path.parent.name != "librispeech":
+        return False
+    logger.info(f"Contextual biasing lists not found: {path}. Writing those of LibriSpeech {match.group(1)} "
+                f"from {LIBRISPEECH_LISTS_URL}")
+    write_librispeech_lists(path.parent, match.group(1))
+    return path.is_file()
+
+
 @lru_cache(maxsize=2)
 def _read_json_lists(path):
     """{key: deduplicated terms} of a JSON file of lists. Few files kept in memory: a
@@ -112,7 +184,7 @@ def load_terms(value):
     if isinstance(value, str):
         if "#" in value and value.split("#", 1)[0].endswith(".json"):
             path, key = value.split("#", 1)
-            if not Path(path).is_file():
+            if not Path(path).is_file() and not _build_missing_lists(Path(path)):
                 raise FileNotFoundError(f"Contextual biasing lists not found: {path}")
             lists = _read_json_lists(str(Path(path).resolve()))
             if key not in lists:
