@@ -1,0 +1,68 @@
+{
+  "backend": "granite-speech-nar",
+  "model": "ibm-granite/granite-speech-4.1-2b-nar",
+  "compute_rtf": false,
+  "device": "cuda",
+  "dtype": "bfloat16",
+  "attn_implementation": "flash_attention_2",
+  "language": null,
+  "input_manifest": "/tmp/manifest_9r7w39b9.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": false,
+  "model_info": {
+    "hf": "ibm-granite/granite-speech-4.1-2b-nar",
+    "license": "apache-2.0",
+    "params": 2254569820,
+    "languages": [
+      "en",
+      "fr",
+      "de",
+      "es",
+      "pt"
+    ],
+    "architecture": "Audio LLM",
+    "task": "ASR",
+    "streaming": false
+  },
+  "transcription_time": {
+    "CommonVoice": {
+      "seconds": 391.74,
+      "audio_seconds": 18910.94,
+      "files": 3238
+    },
+    "MLS_Facebook_french": {
+      "seconds": 185.76,
+      "audio_seconds": 18477.48,
+      "files": 1238
+    },
+    "TEDX_fr": {
+      "seconds": 118.19,
+      "audio_seconds": 5368.29,
+      "files": 957
+    },
+    "Voxpopuli": {
+      "seconds": 115.93,
+      "audio_seconds": 8562.55,
+      "files": 847
+    },
+    "SUMM-RE": {
+      "seconds": 194.84,
+      "audio_seconds": 10255.63,
+      "files": 1453
+    },
+    "YouTubeFr_split6": {
+      "seconds": 92.0,
+      "audio_seconds": 7375.22,
+      "files": 632
+    },
+    "FLEURS": {
+      "seconds": 90.35,
+      "audio_seconds": 6990.54,
+      "files": 675
+    }
+  }
+}

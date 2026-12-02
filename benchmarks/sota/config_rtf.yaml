@@ -1,7 +1,7 @@
 # Speed counterpart of config.yaml: keep the same models.
 # manifest_rtf.jsonl: 20 segments of 20-30 s (short enough for models with a ~30 s window),
 # the 5 with the lowest segment_hash() of manifest.jsonl per test set (TEDX_fr, Voxpopuli,
-# SUMM-RE, MLS): python tools/select_rtf_manifest.py benchmarks/sota/manifest.jsonl benchmarks/sota/manifest_rtf.jsonl
+# SUMM-RE, MLS).
 input_manifest: benchmarks/sota/manifest_rtf.jsonl
 output_folder: benchmarks/sota/results_rtf
 compute_rtf: True
@@ -57,7 +57,7 @@ benchmarks:
     endpoint: chat
     audio_placeholder: "<|audio|>"
     prompt: "Fais une transcription mot pour mot en français du contenu parlé."
-  # Needs vLLM >= 0.31: tools/serve_salm_nvcr_dgx.sh
+  # Needs vLLM >= 0.31; its server is started apart (launch: false), with the extra_args below
   - backend: vllm
     model: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
     launch: false
@@ -186,3 +186,24 @@ benchmarks:
     endpoint: chat
     prompt: "Transcribe the following speech segment in French into French text.\n\nFollow these specific instructions for formatting the answer:\n* Only output the transcription, with no newlines.\n* When transcribing numbers, write the digits, i.e. write 1.7 and not one point seven, and write 3 instead of three."
     extra_args: --max-model-len 4096
+  # Added on 2026-12-01 (models of 2026-11-28, see config.yaml)
+  - backend: vllm
+    model: /home/jlouradour/models/Phi-4-multimodal-instruct
+    served_model_name: microsoft/Phi-4-multimodal-instruct
+    trust_remote_code: true
+    port: 8124
+    endpoint: chat
+    prompt: Transcribe the audio to text.
+    extra_args: --max-model-len 4096 --enable-lora --max-lora-rank 320 --lora-modules speech=/home/jlouradour/models/Phi-4-multimodal-instruct/speech-lora
+    request_model: speech
+  - backend: transformers-parakeet
+    model: FluidVoice-Labs/fluid-speech-pro
+    processor: FluidVoice-Labs/fluid-speech-pro
+  - backend: nemo
+    model: qvac/TranscribePsy-250M-EU-sub
+  - backend: transformers-transcription-request
+    model: hf-audio/omniasr-llm-7b-v2
+    language: fr
+  # Run with transformers 5.24.1 (see config.yaml)
+  - backend: granite-speech-nar
+    model: ibm-granite/granite-speech-4.1-2b-nar

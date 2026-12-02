@@ -1,0 +1,93 @@
+{
+  "backend": "transformers-parakeet",
+  "model": "FluidVoice-Labs/fluid-speech-pro",
+  "processor": "FluidVoice-Labs/fluid-speech-pro",
+  "batch_size": 64,
+  "compute_rtf": false,
+  "device": "cuda",
+  "dtype": "float32",
+  "ignore_weights": [
+    "vad_head.",
+    "clean_mode."
+  ],
+  "input_manifest": "/tmp/manifest__uvyhue6.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": false,
+  "model_info": {
+    "hf": "FluidVoice-Labs/fluid-speech-pro",
+    "license": "cc-by-4.0",
+    "params": 627008134,
+    "languages": [
+      "en",
+      "bg",
+      "hr",
+      "cs",
+      "da",
+      "nl",
+      "et",
+      "fi",
+      "fr",
+      "de",
+      "el",
+      "hu",
+      "it",
+      "lv",
+      "lt",
+      "mt",
+      "pl",
+      "pt",
+      "ro",
+      "sk",
+      "sl",
+      "es",
+      "sv",
+      "ru",
+      "uk"
+    ],
+    "architecture": "Encoder",
+    "task": "ASR",
+    "streaming": false,
+    "wer_note": "Transformers checkpoint of the repository (model.safetensors), which does not have the frame-cleaner block of its .nemo checkpoint"
+  },
+  "transcription_time": {
+    "CommonVoice": {
+      "seconds": 134.39,
+      "audio_seconds": 18910.94,
+      "files": 3238
+    },
+    "MLS_Facebook_french": {
+      "seconds": 81.28,
+      "audio_seconds": 18477.48,
+      "files": 1238
+    },
+    "TEDX_fr": {
+      "seconds": 43.29,
+      "audio_seconds": 5368.29,
+      "files": 957
+    },
+    "Voxpopuli": {
+      "seconds": 47.76,
+      "audio_seconds": 8562.55,
+      "files": 847
+    },
+    "SUMM-RE": {
+      "seconds": 77.9,
+      "audio_seconds": 10255.63,
+      "files": 1453
+    },
+    "YouTubeFr_split6": {
+      "seconds": 41.53,
+      "audio_seconds": 7375.22,
+      "files": 632
+    },
+    "FLEURS": {
+      "seconds": 35.88,
+      "audio_seconds": 6990.54,
+      "files": 675
+    }
+  }
+}

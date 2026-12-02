@@ -168,7 +168,12 @@ LANGUAGE_CONTROL = [
     (r"^Qwen/Qwen3-Omni-", (True, "prompt")),
     (r"^Reson8/Rumble-", ("returned", "yes")),  # "language <Name><asr_text>"
     (r"^ibm-granite/granite-speech-5\.", (True, "yes")),
+    (r"^ibm-granite/granite-speech-4\.1-2b-nar$", (True, None)),  # no prompt
     (r"^ibm-granite/granite-speech-[34]\.", (True, "prompt")),
+    (r"^FluidVoice-Labs/fluid-speech-", (True, None)),
+    (r"^qvac/TranscribePsy-", (True, None)),
+    (r"^hf-audio/omniasr-llm-", (True, "yes")),  # language code, or None for the language-agnostic mode
+    (r"^microsoft/Phi-4-multimodal-", (True, "prompt")),
     (r"^google/gemma-", (True, "prompt")),
     (r"^OpenLLM-France/Luciole-", (True, "prompt")),
     (r"^OpenMOSS-Team/MOSS-", (True, "prompt")),

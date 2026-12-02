@@ -1,0 +1,124 @@
+{
+  "backend": "vllm",
+  "model": "/home/jlouradour/models/Phi-4-multimodal-instruct",
+  "served_model_name": "microsoft/Phi-4-multimodal-instruct",
+  "trust_remote_code": true,
+  "port": 8124,
+  "endpoint": "chat",
+  "prompt": "Transcribe the audio to text.",
+  "extra_args": [
+    "--max-model-len",
+    "4096",
+    "--enable-lora",
+    "--max-lora-rank",
+    "320",
+    "--lora-modules",
+    "speech=/home/jlouradour/models/Phi-4-multimodal-instruct/speech-lora"
+  ],
+  "request_model": "speech",
+  "vllm_command": [
+    "env",
+    "-u",
+    "PYTHONPATH",
+    "-u",
+    "LD_LIBRARY_PATH",
+    "-u",
+    "LIBRARY_PATH",
+    "-u",
+    "VLLM_USE_STANDALONE_COMPILE",
+    "-u",
+    "TORCH_CUDA_ARCH_LIST",
+    "-u",
+    "TRITON_CUPTI_PATH",
+    "-u",
+    "TRITON_CUDACRT_PATH",
+    "-u",
+    "TRITON_CUOBJDUMP_PATH",
+    "-u",
+    "TRITON_NVDISASM_PATH",
+    "-u",
+    "TRITON_PTXAS_PATH",
+    "-u",
+    "TRITON_CUDART_PATH",
+    "/home/jlouradour/.venvs/vllm/bin/vllm",
+    "serve"
+  ],
+  "compute_rtf": false,
+  "server": "http://localhost",
+  "device": "cuda",
+  "launch": true,
+  "gpu_memory_utilization": 0.6,
+  "language": null,
+  "temperature": 0.0,
+  "audio_placeholder": null,
+  "max_tokens": 256,
+  "concurrency": 64,
+  "strip_diarization": true,
+  "startup_timeout": 2400,
+  "request_timeout": 600,
+  "env": {},
+  "log_file": "logs/vllm_microsoft-Phi-4-multimodal-instruct.log",
+  "input_manifest": "/tmp/manifest_w4z3ok7m.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": false,
+  "transcription_time": {
+    "CommonVoice": {
+      "seconds": 237.5,
+      "audio_seconds": 18910.94,
+      "files": 3238
+    },
+    "MLS_Facebook_french": {
+      "seconds": 165.6,
+      "audio_seconds": 18477.48,
+      "files": 1238
+    },
+    "TEDX_fr": {
+      "seconds": 81.19,
+      "audio_seconds": 5368.29,
+      "files": 957
+    },
+    "Voxpopuli": {
+      "seconds": 94.47,
+      "audio_seconds": 8562.55,
+      "files": 847
+    },
+    "SUMM-RE": {
+      "seconds": 147.99,
+      "audio_seconds": 10255.63,
+      "files": 1453
+    },
+    "YouTubeFr_split6": {
+      "seconds": 85.85,
+      "audio_seconds": 7375.22,
+      "files": 632
+    },
+    "FLEURS": {
+      "seconds": 71.51,
+      "audio_seconds": 6990.54,
+      "files": 675
+    }
+  },
+  "model_info": {
+    "hf": "microsoft/Phi-4-multimodal-instruct",
+    "license": "mit",
+    "params": 5574460384,
+    "languages": [
+      "en",
+      "zh",
+      "de",
+      "fr",
+      "it",
+      "ja",
+      "es",
+      "pt"
+    ],
+    "architecture": "Audio LLM",
+    "task": "Multi",
+    "streaming": false,
+    "prompt_source": "model card's ASR prompt (nearly), without the language"
+  }
+}

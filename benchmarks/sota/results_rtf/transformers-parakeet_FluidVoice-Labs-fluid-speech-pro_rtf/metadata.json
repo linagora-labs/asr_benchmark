@@ -1,0 +1,47 @@
+{
+  "startup_timeout": 7200,
+  "backend": "transformers-parakeet",
+  "model": "FluidVoice-Labs/fluid-speech-pro",
+  "processor": "FluidVoice-Labs/fluid-speech-pro",
+  "compute_rtf": true,
+  "device": "cuda",
+  "dtype": "float32",
+  "batch_size": 16,
+  "ignore_weights": [
+    "vad_head.",
+    "clean_mode."
+  ],
+  "input_manifest": "benchmarks/sota/manifest_rtf.jsonl",
+  "save_predictions": false,
+  "save_alignments": false,
+  "compute_latency": false,
+  "plot_monitoring": true,
+  "input_audios_paths": "",
+  "device_name": "NVIDIA GB10",
+  "word_timestamps": false,
+  "model_info": {
+    "params": 627008134
+  },
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 1.69,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 1.83,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 2.17,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 1.63,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
+}

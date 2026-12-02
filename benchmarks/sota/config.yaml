@@ -52,7 +52,7 @@ benchmarks:
     audio_placeholder: "<|audio|>"
     prompt: "Fais une transcription mot pour mot en français du contenu parlé."
     concurrency: 32
-  # Needs vLLM >= 0.31: tools/serve_salm_nvcr_dgx.sh
+  # Needs vLLM >= 0.31; its server is started apart (launch: false), with the extra_args below
   - backend: vllm
     model: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
     launch: false
@@ -250,12 +250,13 @@ benchmarks:
   - backend: transformers-transcription-request
     model: hf-audio/omniasr-llm-7b-v2
     language: fr
-  # Remote code, needs transformers>=5.19,<5.23 (TRANSFORMERS=5.22.0 with run_sota_dgx.sh); default
+  # Remote code, needs transformers>=5.19,<5.23 (run with transformers 5.22.0); default
   # instruction of the processor; the language is not an argument (it is detected)
   - backend: transformers-transcription-request
     model: salesforce-sovereign-intelligence/SOV-Transcribe-1
     trust_remote_code: true
     language_argument: false
-  # Non-autoregressive, remote code; the card requires flash_attention_2 (flash-attn 2.8.3)
+  # Non-autoregressive, remote code; the card requires flash_attention_2 (flash-attn 2.8.3). Its remote code
+  # fails with transformers 5.25.0 (use_kernel_func_from_hub): run with transformers 5.24.1
   - backend: granite-speech-nar
     model: ibm-granite/granite-speech-4.1-2b-nar

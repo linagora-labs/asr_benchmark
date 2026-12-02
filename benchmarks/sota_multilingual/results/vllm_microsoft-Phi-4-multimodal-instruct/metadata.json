@@ -1,0 +1,129 @@
+{
+  "backend": "vllm",
+  "model": "/home/jlouradour/models/Phi-4-multimodal-instruct",
+  "served_model_name": "microsoft/Phi-4-multimodal-instruct",
+  "trust_remote_code": true,
+  "port": 8124,
+  "endpoint": "chat",
+  "prompt": "Transcribe the audio to text.",
+  "extra_args": [
+    "--max-model-len",
+    "4096",
+    "--enable-lora",
+    "--max-lora-rank",
+    "320",
+    "--lora-modules",
+    "speech=/home/jlouradour/models/Phi-4-multimodal-instruct/speech-lora"
+  ],
+  "request_model": "speech",
+  "languages": "en",
+  "vllm_command": [
+    "env",
+    "-u",
+    "PYTHONPATH",
+    "-u",
+    "LD_LIBRARY_PATH",
+    "-u",
+    "LIBRARY_PATH",
+    "-u",
+    "VLLM_USE_STANDALONE_COMPILE",
+    "-u",
+    "TORCH_CUDA_ARCH_LIST",
+    "-u",
+    "TRITON_CUPTI_PATH",
+    "-u",
+    "TRITON_CUDACRT_PATH",
+    "-u",
+    "TRITON_CUOBJDUMP_PATH",
+    "-u",
+    "TRITON_NVDISASM_PATH",
+    "-u",
+    "TRITON_PTXAS_PATH",
+    "-u",
+    "TRITON_CUDART_PATH",
+    "/home/jlouradour/.venvs/vllm/bin/vllm",
+    "serve"
+  ],
+  "compute_rtf": false,
+  "server": "http://localhost",
+  "device": "cuda",
+  "launch": true,
+  "gpu_memory_utilization": 0.6,
+  "language": null,
+  "temperature": 0.0,
+  "audio_placeholder": null,
+  "max_tokens": 256,
+  "concurrency": 64,
+  "strip_diarization": true,
+  "startup_timeout": 2400,
+  "request_timeout": 600,
+  "env": {},
+  "log_file": "logs/vllm_microsoft-Phi-4-multimodal-instruct.log",
+  "input_manifest": "/tmp/manifest_cjge0zb9.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": false,
+  "transcription_time": {
+    "FLEURS_en": {
+      "seconds": 67.27,
+      "audio_seconds": 6359.84,
+      "files": 645
+    },
+    "Voxpopuli_en": {
+      "seconds": 174.61,
+      "audio_seconds": 17295.18,
+      "files": 1819
+    },
+    "CommonVoice_en": {
+      "seconds": 106.35,
+      "audio_seconds": 9370.16,
+      "files": 1586
+    },
+    "FLEURS_it": {
+      "seconds": 102.61,
+      "audio_seconds": 12315.36,
+      "files": 854
+    },
+    "TEDX_it": {
+      "seconds": 88.61,
+      "audio_seconds": 6524.68,
+      "files": 946
+    },
+    "FLEURS_de": {
+      "seconds": 93.74,
+      "audio_seconds": 10544.88,
+      "files": 837
+    },
+    "TEDX_de": {
+      "seconds": 81.3,
+      "audio_seconds": 5351.81,
+      "files": 1029
+    },
+    "FLEURS_es": {
+      "seconds": 101.29,
+      "audio_seconds": 11095.8,
+      "files": 907
+    },
+    "TEDX_es": {
+      "seconds": 78.85,
+      "audio_seconds": 5916.52,
+      "files": 925
+    },
+    "FLEURS_pt": {
+      "seconds": 99.7,
+      "audio_seconds": 11450.88,
+      "files": 911
+    },
+    "TEDX_pt": {
+      "seconds": 81.53,
+      "audio_seconds": 6096.96,
+      "files": 942
+    }
+  },
+  "model_info": {
+    "hf": "microsoft/Phi-4-multimodal-instruct"
+  }
+}

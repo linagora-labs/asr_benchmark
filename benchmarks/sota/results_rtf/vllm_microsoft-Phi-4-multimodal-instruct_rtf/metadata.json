@@ -1,0 +1,91 @@
+{
+  "startup_timeout": 7200,
+  "backend": "vllm",
+  "model": "/home/jlouradour/models/Phi-4-multimodal-instruct",
+  "served_model_name": "microsoft/Phi-4-multimodal-instruct",
+  "trust_remote_code": true,
+  "port": 8124,
+  "endpoint": "chat",
+  "prompt": "Transcribe the audio to text.",
+  "extra_args": [
+    "--max-model-len",
+    "4096",
+    "--enable-lora",
+    "--max-lora-rank",
+    "320",
+    "--lora-modules",
+    "speech=/home/jlouradour/models/Phi-4-multimodal-instruct/speech-lora"
+  ],
+  "request_model": "speech",
+  "vllm_command": [
+    "env",
+    "-u",
+    "PYTHONPATH",
+    "-u",
+    "LD_LIBRARY_PATH",
+    "-u",
+    "LIBRARY_PATH",
+    "-u",
+    "VLLM_USE_STANDALONE_COMPILE",
+    "-u",
+    "TORCH_CUDA_ARCH_LIST",
+    "-u",
+    "TRITON_CUPTI_PATH",
+    "-u",
+    "TRITON_CUDACRT_PATH",
+    "-u",
+    "TRITON_CUOBJDUMP_PATH",
+    "-u",
+    "TRITON_NVDISASM_PATH",
+    "-u",
+    "TRITON_PTXAS_PATH",
+    "-u",
+    "TRITON_CUDART_PATH",
+    "/home/jlouradour/.venvs/vllm/bin/vllm",
+    "serve"
+  ],
+  "compute_rtf": true,
+  "server": "http://localhost",
+  "device": "cuda",
+  "launch": true,
+  "gpu_memory_utilization": 0.6,
+  "language": null,
+  "temperature": 0.0,
+  "audio_placeholder": null,
+  "max_tokens": 256,
+  "concurrency": 1,
+  "strip_diarization": true,
+  "request_timeout": 600,
+  "env": {},
+  "log_file": "logs/vllm_microsoft-Phi-4-multimodal-instruct.log",
+  "input_manifest": "benchmarks/sota/manifest_rtf.jsonl",
+  "save_predictions": false,
+  "save_alignments": false,
+  "compute_latency": false,
+  "plot_monitoring": true,
+  "input_audios_paths": "",
+  "device_name": "NVIDIA GB10",
+  "word_timestamps": false,
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 19.11,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 20.96,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 29.07,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 17.67,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
+}
