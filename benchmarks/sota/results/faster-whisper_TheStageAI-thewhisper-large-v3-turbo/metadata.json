@@ -99,6 +99,7 @@
     ],
     "architecture": "Encoder-decoder",
     "task": "ASR",
-    "streaming": false
+    "streaming": false,
+    "wer_note": "Keeps the repetitions and false starts of spontaneous speech: helped by verbatim references (SUMM-RE), penalized by cleaned ones (YouTube). Training data not published; on its model card, its gain over whisper-large-v3-turbo on the public test sets of the Open ASR Leaderboard (mean WER 8.39 → 4.96) is much larger than on the private ones (4.06 → 3.79 scripted, 15.95 → 12.31 conversational): public test sets may have been seen in training"
   }
 }
