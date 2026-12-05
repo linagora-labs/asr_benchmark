@@ -1,0 +1,104 @@
+{
+  "backend": "faster-whisper",
+  "model": "TheStageAI/thewhisper-large-v3-turbo",
+  "compute_rtf": false,
+  "vad": "false",
+  "precision": "float16",
+  "device": "cuda",
+  "accurate": false,
+  "previous_text": false,
+  "batch_size": 1,
+  "input_manifest": "benchmarks/sota/manifest.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": true,
+  "input_audios_paths": "",
+  "word_timestamps": true,
+  "transcription_time": {
+    "MLS_Facebook_french": {
+      "seconds": 288.29,
+      "audio_seconds": 18477.48,
+      "files": 1238
+    },
+    "TEDX_fr": {
+      "seconds": 173.34,
+      "audio_seconds": 5368.29,
+      "files": 957
+    },
+    "Voxpopuli": {
+      "seconds": 175.54,
+      "audio_seconds": 8562.55,
+      "files": 847
+    },
+    "SUMM-RE": {
+      "seconds": 290.44,
+      "audio_seconds": 10255.63,
+      "files": 1453
+    },
+    "YouTubeFr_split6": {
+      "seconds": 148.37,
+      "audio_seconds": 7375.22,
+      "files": 632
+    },
+    "FLEURS": {
+      "seconds": 140.35,
+      "audio_seconds": 6990.54,
+      "files": 675
+    },
+    "CommonVoice": {
+      "seconds": 535.0,
+      "audio_seconds": 18910.94,
+      "files": 3238
+    }
+  },
+  "model_info": {
+    "hf": "TheStageAI/thewhisper-large-v3-turbo",
+    "license": "cc-by-4.0",
+    "params": 808878080,
+    "languages": [
+      "en",
+      "ar",
+      "bg",
+      "bn",
+      "cs",
+      "da",
+      "de",
+      "el",
+      "es",
+      "et",
+      "fa",
+      "fi",
+      "fr",
+      "hi",
+      "hr",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "lt",
+      "lv",
+      "ms",
+      "mt",
+      "nl",
+      "no",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sk",
+      "sl",
+      "sv",
+      "th",
+      "tl",
+      "tr",
+      "uk",
+      "vi",
+      "zh"
+    ],
+    "architecture": "Encoder-decoder",
+    "task": "ASR",
+    "streaming": false
+  }
+}

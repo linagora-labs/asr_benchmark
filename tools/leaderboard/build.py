@@ -156,6 +156,7 @@ EXCLUDED_RUNS = {"nemo_linagora-linto-stt-fr-fastconformer_decoder-rnnt"}
 # prompt) or None. The models of one language have none (shown as not applicable).
 LANGUAGE_CONTROL = [
     (r"^openai/whisper-", ("returned", "yes")),
+    (r"^TheStageAI/thewhisper-", ("returned", "yes")),  # fine-tune of openai/whisper-large-v3-turbo
     (r"^nvidia/canary-", (False, "yes")),
     (r"parakeet-(tdt-0\.6b-v3|redux|ultra)$", (True, None)),
     (r"^nvidia/nemotron-labs-unified-asr-", (True, "yes")),
