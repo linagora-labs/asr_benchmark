@@ -195,6 +195,13 @@ benchmarks:
     - large-v3
     - large-v3-turbo
     precision: float16
+  # Fine-tune of large-v3-turbo published as a Transformers checkpoint: converted first (with
+  # transformers installed), from the repository root, into a CTranslate2 folder of the same name,
+  # with its tokenizer and preprocessor (128 mel bins; without them faster-whisper falls back to 80):
+  # ct2-transformers-converter --model TheStageAI/thewhisper-large-v3-turbo --output_dir TheStageAI/thewhisper-large-v3-turbo --quantization float16 --copy_files tokenizer.json preprocessor_config.json
+  - backend: faster-whisper
+    model: TheStageAI/thewhisper-large-v3-turbo
+    precision: float16
   - backend: vllm
     model: openai/whisper-large-v3-turbo
     port: 8107
