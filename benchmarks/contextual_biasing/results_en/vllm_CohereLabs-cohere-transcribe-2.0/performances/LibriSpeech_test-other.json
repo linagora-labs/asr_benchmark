@@ -1,0 +1,164 @@
+{
+    "num_data": 2932,
+    "duration": 18999.145,
+    "wer_nocasepunc": {
+        "del": 0.31846526440244854,
+        "ins": 0.2383722038940483,
+        "sub": 2.120559125841454,
+        "hits": 97.5609756097561,
+        "count": 52439,
+        "wer": 2.6773965941379507,
+        "ci95": [
+            2.493,
+            2.858
+        ]
+    },
+    "cer_nocasepunc": {
+        "del": 0.25181817170364823,
+        "ins": 0.28630873130370604,
+        "sub": 0.3374882713554048,
+        "hits": 99.41069355694094,
+        "count": 269639,
+        "wer": 0.875615174362759,
+        "ci95": [
+            0.804,
+            0.941
+        ]
+    },
+    "outputs": {
+        "empty": 0,
+        "filled": 2932,
+        "uppercase": 2928,
+        "punctuation": 2921
+    },
+    "contextual_biasing": {
+        "100": {
+            "nocasepunc": {
+                "precision": 99.978,
+                "recall": 86.77,
+                "f1": 92.907,
+                "tp": 4591,
+                "fp": 1,
+                "fn": 700,
+                "b_wer": 13.129,
+                "u_wer": 1.453,
+                "b_count": 5507,
+                "u_count": 46932,
+                "false_alarms": 2,
+                "false_alarms_per_hour": 0.379,
+                "list_size_mean": 101.8
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 67.492,
+                "f1": 80.591,
+                "tp": 3571,
+                "fp": 0,
+                "fn": 1720,
+                "b_wer": 13.129,
+                "u_wer": 1.453,
+                "b_count": 5507,
+                "u_count": 46932,
+                "false_alarms": 2,
+                "false_alarms_per_hour": 0.379,
+                "list_size_mean": 101.8
+            }
+        },
+        "500": {
+            "nocasepunc": {
+                "precision": 99.978,
+                "recall": 86.77,
+                "f1": 92.907,
+                "tp": 4591,
+                "fp": 1,
+                "fn": 700,
+                "b_wer": 13.01,
+                "u_wer": 1.453,
+                "b_count": 5565,
+                "u_count": 46874,
+                "false_alarms": 1,
+                "false_alarms_per_hour": 0.189,
+                "list_size_mean": 501.3
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 67.492,
+                "f1": 80.591,
+                "tp": 3571,
+                "fp": 0,
+                "fn": 1720,
+                "b_wer": 13.01,
+                "u_wer": 1.453,
+                "b_count": 5565,
+                "u_count": 46874,
+                "false_alarms": 1,
+                "false_alarms_per_hour": 0.189,
+                "list_size_mean": 501.3
+            }
+        },
+        "1000": {
+            "nocasepunc": {
+                "precision": 99.978,
+                "recall": 86.77,
+                "f1": 92.907,
+                "tp": 4591,
+                "fp": 1,
+                "fn": 700,
+                "b_wer": 12.88,
+                "u_wer": 1.453,
+                "b_count": 5629,
+                "u_count": 46810,
+                "false_alarms": 5,
+                "false_alarms_per_hour": 0.947,
+                "list_size_mean": 1000.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 67.492,
+                "f1": 80.591,
+                "tp": 3571,
+                "fp": 0,
+                "fn": 1720,
+                "b_wer": 12.88,
+                "u_wer": 1.453,
+                "b_count": 5629,
+                "u_count": 46810,
+                "false_alarms": 5,
+                "false_alarms_per_hour": 0.947,
+                "list_size_mean": 1000.0
+            }
+        },
+        "2000": {
+            "nocasepunc": {
+                "precision": 99.978,
+                "recall": 86.77,
+                "f1": 92.907,
+                "tp": 4591,
+                "fp": 1,
+                "fn": 700,
+                "b_wer": 12.696,
+                "u_wer": 1.45,
+                "b_count": 5734,
+                "u_count": 46705,
+                "false_alarms": 8,
+                "false_alarms_per_hour": 1.516,
+                "list_size_mean": 1994.9
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 67.492,
+                "f1": 80.591,
+                "tp": 3571,
+                "fp": 0,
+                "fn": 1720,
+                "b_wer": 12.696,
+                "u_wer": 1.45,
+                "b_count": 5734,
+                "u_count": 46705,
+                "false_alarms": 8,
+                "false_alarms_per_hour": 1.516,
+                "list_size_mean": 1994.9
+            }
+        }
+    }
+}

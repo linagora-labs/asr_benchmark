@@ -135,6 +135,30 @@ benchmarks:
     model: CohereLabs/cohere-transcribe-03-2026
     trust_remote_code: true
     port: 8115
+  # Cohere Transcribe 2 (2B) and Nano (450M): served by the vLLM Docker image of their model cards
+  # (vllm/vllm-openai:cohere-asr-v2, amd64 and arm64), that the benchmark starts and stops
+  # (vllm_command), with vLLM's default flags rather than the card's throughput tuning. Run as the
+  # user, so that the files written to the Hugging Face cache stay theirs. Transcript mode: verbatim
+  # (the default).
+  - backend: vllm
+    model: CohereLabs/cohere-transcribe-2.0-vllm
+    served_model_name: CohereLabs/cohere-transcribe-2.0
+    trust_remote_code: true
+    port: 8125
+    vllm_command: &cohere_transcribe_2
+      - bash
+      - -c
+      - >-
+        exec docker run --rm --gpus all --ipc host --network host --user "$(id -u):$(id -g)"
+        -v "$HOME/.cache/huggingface:/hf" -e HF_HOME=/hf -e HOME=/tmp -e USER=asr
+        -e VLLM_USE_V2_MODEL_RUNNER=1 vllm/vllm-openai:cohere-asr-v2 "$@"
+      - docker-vllm
+  - backend: vllm
+    model: CohereLabs/cohere-transcribe-2.0-nano-vllm
+    served_model_name: CohereLabs/cohere-transcribe-2.0-nano
+    trust_remote_code: true
+    port: 8126
+    vllm_command: *cohere_transcribe_2
   # Needs vLLM >= 0.31; its server is started apart (launch: false), on port 8118 with the
   # extra_args below and --trust-remote-code
   - backend: vllm

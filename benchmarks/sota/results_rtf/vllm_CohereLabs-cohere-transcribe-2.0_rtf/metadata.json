@@ -1,0 +1,60 @@
+{
+  "startup_timeout": 7200,
+  "backend": "vllm",
+  "model": "CohereLabs/cohere-transcribe-2.0-vllm",
+  "served_model_name": "CohereLabs/cohere-transcribe-2.0",
+  "trust_remote_code": true,
+  "port": 8125,
+  "language": "fr",
+  "vllm_command": [
+    "bash",
+    "-c",
+    "exec docker run --rm --gpus all --ipc host --network host --user \"$(id -u):$(id -g)\" -v \"$HOME/.cache/huggingface:/hf\" -e HF_HOME=/hf -e HOME=/tmp -e USER=asr -e VLLM_USE_V2_MODEL_RUNNER=1 vllm/vllm-openai:cohere-asr-v2 \"$@\"",
+    "docker-vllm"
+  ],
+  "compute_rtf": true,
+  "server": "http://localhost",
+  "device": "cuda",
+  "launch": true,
+  "request_model": "CohereLabs/cohere-transcribe-2.0",
+  "gpu_memory_utilization": 0.6,
+  "extra_args": [],
+  "temperature": 0.0,
+  "endpoint": "transcriptions",
+  "max_tokens": 256,
+  "concurrency": 1,
+  "strip_diarization": true,
+  "request_timeout": 600,
+  "env": {},
+  "log_file": "logs/vllm_CohereLabs-cohere-transcribe-2.0.log",
+  "input_manifest": "benchmarks/sota/manifest_rtf.jsonl",
+  "save_predictions": false,
+  "save_alignments": false,
+  "compute_latency": false,
+  "plot_monitoring": true,
+  "input_audios_paths": "",
+  "device_name": "NVIDIA GB10",
+  "word_timestamps": false,
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 1.76,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 1.8,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 2.41,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 1.56,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
+}

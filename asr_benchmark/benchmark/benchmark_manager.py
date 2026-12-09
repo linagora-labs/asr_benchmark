@@ -433,8 +433,9 @@ def bench_model(config, input_manifest, output_folder, debug=False):
         logger.info(f"Skipping transcriptions, it has already been transcribed")
     process_wer(output_folder, config)
 
-# List values that are a setting, not a grid to expand
-NOT_EXPANDED = ("languages",)
+# List values that are a setting, not a grid to expand (vllm_command: a command line, e.g. a
+# `docker run` wrapped in `bash -c`)
+NOT_EXPANDED = ("languages", "vllm_command")
 
 
 def make_configs(configs):

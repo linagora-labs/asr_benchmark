@@ -1,0 +1,98 @@
+{
+    "backend": "vllm",
+    "model": "CohereLabs/cohere-transcribe-2.0-nano-vllm",
+    "served_model_name": "CohereLabs/cohere-transcribe-2.0-nano",
+    "trust_remote_code": true,
+    "port": 8126,
+    "language": "fr",
+    "vllm_command": [
+        "bash",
+        "-c",
+        "exec docker run --rm --gpus all --ipc host --network host --user \"$(id -u):$(id -g)\" -v \"$HOME/.cache/huggingface:/hf\" -e HF_HOME=/hf -e HOME=/tmp -e USER=asr -e VLLM_USE_V2_MODEL_RUNNER=1 vllm/vllm-openai:cohere-asr-v2 \"$@\"",
+        "docker-vllm"
+    ],
+    "compute_rtf": false,
+    "server": "http://localhost",
+    "device": "cuda",
+    "launch": true,
+    "request_model": "CohereLabs/cohere-transcribe-2.0-nano",
+    "gpu_memory_utilization": 0.6,
+    "extra_args": [],
+    "temperature": 0.0,
+    "endpoint": "transcriptions",
+    "max_tokens": 256,
+    "concurrency": 64,
+    "strip_diarization": true,
+    "startup_timeout": 2400,
+    "request_timeout": 600,
+    "env": {},
+    "log_file": "logs/vllm_CohereLabs-cohere-transcribe-2.0-nano.log",
+    "input_manifest": "/tmp/manifest_p4sshi_u.jsonl",
+    "save_predictions": false,
+    "save_alignments": true,
+    "compute_latency": false,
+    "plot_monitoring": false,
+    "input_audios_paths": "",
+    "word_timestamps": false,
+    "transcription_time": {
+        "CommonVoice": {
+            "seconds": 112.97,
+            "audio_seconds": 18910.94,
+            "files": 3238
+        },
+        "MLS_Facebook_french": {
+            "seconds": 58.78,
+            "audio_seconds": 18477.48,
+            "files": 1238
+        },
+        "TEDX_fr": {
+            "seconds": 35.79,
+            "audio_seconds": 5368.29,
+            "files": 957
+        },
+        "Voxpopuli": {
+            "seconds": 36.29,
+            "audio_seconds": 8562.55,
+            "files": 847
+        },
+        "SUMM-RE": {
+            "seconds": 66.43,
+            "audio_seconds": 10255.63,
+            "files": 1453
+        },
+        "YouTubeFr_split6": {
+            "seconds": 30.34,
+            "audio_seconds": 7375.22,
+            "files": 632
+        },
+        "FLEURS": {
+            "seconds": 27.15,
+            "audio_seconds": 6990.54,
+            "files": 675
+        }
+    },
+    "model_info": {
+        "hf": "CohereLabs/cohere-transcribe-2.0-nano",
+        "license": "apache-2.0",
+        "params": 456018823,
+        "languages": [
+            "ar",
+            "de",
+            "el",
+            "en",
+            "es",
+            "fr",
+            "it",
+            "ja",
+            "ko",
+            "nl",
+            "pl",
+            "pt",
+            "vi",
+            "zh"
+        ],
+        "architecture": "Encoder-decoder",
+        "task": "ASR",
+        "streaming": false
+    }
+}

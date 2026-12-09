@@ -1,0 +1,460 @@
+{
+    "num_data": 540,
+    "duration": 5272.72,
+    "wer": {
+        "del": 0.6063507260252115,
+        "ins": 21.57332056805489,
+        "sub": 8.16977820328706,
+        "hits": 91.22387107068774,
+        "count": 6267,
+        "wer": 30.349449497367164,
+        "ci95": [
+            28.759,
+            32.324
+        ]
+    },
+    "cer": {
+        "del": 1.1375582931234332,
+        "ins": 8.50742647653449,
+        "sub": 1.811467234547268,
+        "hits": 97.0509744723293,
+        "count": 37097,
+        "wer": 11.456452004205191,
+        "ci95": [
+            10.422,
+            12.983
+        ]
+    },
+    "wer_nopunc": {
+        "del": 1.1010052656773577,
+        "ins": 1.5318334131163236,
+        "sub": 7.659167065581618,
+        "hits": 91.23982766874103,
+        "count": 6267,
+        "wer": 10.292005744375299,
+        "ci95": [
+            8.834,
+            12.306
+        ]
+    },
+    "cer_nopunc": {
+        "del": 1.374774240504623,
+        "ins": 1.6470334528398523,
+        "sub": 1.6389465455427663,
+        "hits": 96.98627921395261,
+        "count": 37097,
+        "wer": 4.660754238887242,
+        "ci95": [
+            3.621,
+            6.185
+        ]
+    },
+    "wer_nocase": {
+        "del": 0.6063507260252115,
+        "ins": 21.653103558321366,
+        "sub": 7.084729535662997,
+        "hits": 92.30891973831179,
+        "count": 6267,
+        "wer": 29.344183820009572,
+        "ci95": [
+            27.856,
+            31.247
+        ]
+    },
+    "cer_nocase": {
+        "del": 1.1375582931234332,
+        "ins": 8.531687198425749,
+        "sub": 1.407121869692967,
+        "hits": 97.4553198371836,
+        "count": 37097,
+        "wer": 11.076367361242148,
+        "ci95": [
+            10.059,
+            12.571
+        ]
+    },
+    "wer_nocasepunc": {
+        "del": 1.0690920695707675,
+        "ins": 1.5797032072762087,
+        "sub": 6.637944790170736,
+        "hits": 92.2929631402585,
+        "count": 6267,
+        "wer": 9.28674006701771,
+        "ci95": [
+            7.855,
+            11.239
+        ]
+    },
+    "cer_nocasepunc": {
+        "del": 1.374774240504623,
+        "ins": 1.6632072674340244,
+        "sub": 1.223818637625684,
+        "hits": 97.4014071218697,
+        "count": 37097,
+        "wer": 4.261800145564331,
+        "ci95": [
+            3.236,
+            5.742
+        ]
+    },
+    "outputs": {
+        "empty": 1,
+        "filled": 539,
+        "uppercase": 530,
+        "punctuation": 539
+    },
+    "contextual_biasing": {
+        "pxslu": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 62.353,
+                "u_wer": 6.951,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 389.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 37.386,
+                "f1": 54.425,
+                "tp": 123,
+                "fp": 0,
+                "fn": 206,
+                "b_wer": 63.529,
+                "u_wer": 8.031,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 389.0
+            }
+        },
+        "pxslu_upper": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 62.353,
+                "u_wer": 6.951,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 389.0
+            },
+            "cased": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 329,
+                "b_wer": 63.529,
+                "u_wer": 8.031,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 389.0
+            }
+        },
+        "pxslu_ext": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 42.967,
+                "f1": 60.107,
+                "tp": 168,
+                "fp": 0,
+                "fn": 223,
+                "b_wer": 57.816,
+                "u_wer": 6.668,
+                "b_count": 403,
+                "u_count": 5864,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 427.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 41.688,
+                "f1": 58.845,
+                "tp": 163,
+                "fp": 0,
+                "fn": 228,
+                "b_wer": 59.305,
+                "u_wer": 7.725,
+                "b_count": 403,
+                "u_count": 5864,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 427.0
+            }
+        },
+        "bdpm": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 56.235,
+                "u_wer": 6.726,
+                "b_count": 409,
+                "u_count": 5858,
+                "false_alarms": 5,
+                "false_alarms_per_hour": 3.414,
+                "list_size_mean": 4050.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 37.386,
+                "f1": 54.425,
+                "tp": 123,
+                "fp": 0,
+                "fn": 206,
+                "b_wer": 58.191,
+                "u_wer": 7.75,
+                "b_count": 409,
+                "u_count": 5858,
+                "false_alarms": 5,
+                "false_alarms_per_hour": 3.414,
+                "list_size_mean": 4050.0
+            }
+        },
+        "vidal": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 56.627,
+                "u_wer": 6.647,
+                "b_count": 415,
+                "u_count": 5852,
+                "false_alarms": 3,
+                "false_alarms_per_hour": 2.048,
+                "list_size_mean": 2753.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 37.386,
+                "f1": 54.425,
+                "tp": 123,
+                "fp": 0,
+                "fn": 206,
+                "b_wer": 58.072,
+                "u_wer": 7.707,
+                "b_count": 415,
+                "u_count": 5852,
+                "false_alarms": 3,
+                "false_alarms_per_hour": 2.048,
+                "list_size_mean": 2753.0
+            }
+        },
+        "theriaque": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 58.639,
+                "u_wer": 6.797,
+                "b_count": 382,
+                "u_count": 5885,
+                "false_alarms": 8,
+                "false_alarms_per_hour": 5.462,
+                "list_size_mean": 8851.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 37.386,
+                "f1": 54.425,
+                "tp": 123,
+                "fp": 0,
+                "fn": 206,
+                "b_wer": 60.471,
+                "u_wer": 7.833,
+                "b_count": 382,
+                "u_count": 5885,
+                "false_alarms": 8,
+                "false_alarms_per_hour": 5.462,
+                "list_size_mean": 8851.0
+            }
+        },
+        "pxslu25": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 62.353,
+                "u_wer": 6.951,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 25.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 37.386,
+                "f1": 54.425,
+                "tp": 123,
+                "fp": 0,
+                "fn": 206,
+                "b_wer": 63.529,
+                "u_wer": 8.031,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 25.0
+            }
+        },
+        "pxslu25_upper": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 62.353,
+                "u_wer": 6.951,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 25.0
+            },
+            "cased": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 329,
+                "b_wer": 63.529,
+                "u_wer": 8.031,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 25.0
+            }
+        },
+        "pxslu25_ext": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 42.967,
+                "f1": 60.107,
+                "tp": 168,
+                "fp": 0,
+                "fn": 223,
+                "b_wer": 57.816,
+                "u_wer": 6.668,
+                "b_count": 403,
+                "u_count": 5864,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 25.0
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 41.688,
+                "f1": 58.845,
+                "tp": 163,
+                "fp": 0,
+                "fn": 228,
+                "b_wer": 59.305,
+                "u_wer": 7.725,
+                "b_count": 403,
+                "u_count": 5864,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 25.0
+            }
+        },
+        "oracle": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 62.353,
+                "u_wer": 6.951,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 0.6
+            },
+            "cased": {
+                "precision": 100.0,
+                "recall": 37.386,
+                "f1": 54.425,
+                "tp": 123,
+                "fp": 0,
+                "fn": 206,
+                "b_wer": 63.529,
+                "u_wer": 8.031,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 0.6
+            }
+        },
+        "oracle_upper": {
+            "nocasepunc": {
+                "precision": 100.0,
+                "recall": 38.298,
+                "f1": 55.385,
+                "tp": 126,
+                "fp": 0,
+                "fn": 203,
+                "b_wer": 62.353,
+                "u_wer": 6.951,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 0.6
+            },
+            "cased": {
+                "precision": 0.0,
+                "recall": 0.0,
+                "f1": 0.0,
+                "tp": 0,
+                "fp": 0,
+                "fn": 329,
+                "b_wer": 63.529,
+                "u_wer": 8.031,
+                "b_count": 340,
+                "u_count": 5927,
+                "false_alarms": 0,
+                "false_alarms_per_hour": 0.0,
+                "list_size_mean": 0.6
+            }
+        }
+    }
+}

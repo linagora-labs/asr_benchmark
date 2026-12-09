@@ -1,0 +1,114 @@
+{
+  "backend": "vllm",
+  "model": "CohereLabs/cohere-transcribe-2.0-nano-vllm",
+  "served_model_name": "CohereLabs/cohere-transcribe-2.0-nano",
+  "trust_remote_code": true,
+  "port": 8126,
+  "vllm_command": [
+    "bash",
+    "-c",
+    "exec docker run --rm --gpus all --ipc host --network host --user \"$(id -u):$(id -g)\" -v \"$HOME/.cache/huggingface:/hf\" -e HF_HOME=/hf -e HOME=/tmp -e USER=asr -e VLLM_USE_V2_MODEL_RUNNER=1 vllm/vllm-openai:cohere-asr-v2 \"$@\"",
+    "docker-vllm"
+  ],
+  "compute_rtf": false,
+  "server": "http://localhost",
+  "device": "cuda",
+  "launch": true,
+  "request_model": "CohereLabs/cohere-transcribe-2.0-nano",
+  "gpu_memory_utilization": 0.6,
+  "extra_args": [],
+  "language": "ar",
+  "temperature": 0.0,
+  "endpoint": "transcriptions",
+  "max_tokens": 256,
+  "concurrency": 64,
+  "strip_diarization": true,
+  "startup_timeout": 2400,
+  "request_timeout": 600,
+  "env": {},
+  "log_file": "logs/vllm_CohereLabs-cohere-transcribe-2.0-nano.log",
+  "input_manifest": "/tmp/manifest_7v_dqm5a.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": false,
+  "transcription_time": {
+    "FLEURS_en": {
+      "seconds": 26.15,
+      "audio_seconds": 6359.84,
+      "files": 645
+    },
+    "Voxpopuli_en": {
+      "seconds": 76.39,
+      "audio_seconds": 17295.18,
+      "files": 1819
+    },
+    "CommonVoice_en": {
+      "seconds": 56.4,
+      "audio_seconds": 9370.16,
+      "files": 1586
+    },
+    "FLEURS_nl": {
+      "seconds": 14.75,
+      "audio_seconds": 3487.38,
+      "files": 364
+    },
+    "Voxpopuli_nl": {
+      "seconds": 46.27,
+      "audio_seconds": 9329.36,
+      "files": 1125
+    },
+    "FLEURS_it": {
+      "seconds": 38.58,
+      "audio_seconds": 12315.36,
+      "files": 854
+    },
+    "TEDX_it": {
+      "seconds": 38.24,
+      "audio_seconds": 6524.68,
+      "files": 946
+    },
+    "FLEURS_de": {
+      "seconds": 37.14,
+      "audio_seconds": 10544.88,
+      "files": 837
+    },
+    "TEDX_de": {
+      "seconds": 38.95,
+      "audio_seconds": 5351.81,
+      "files": 1029
+    },
+    "FLEURS_es": {
+      "seconds": 39.4,
+      "audio_seconds": 11095.8,
+      "files": 907
+    },
+    "TEDX_es": {
+      "seconds": 36.23,
+      "audio_seconds": 5916.52,
+      "files": 925
+    },
+    "FLEURS_pt": {
+      "seconds": 39.92,
+      "audio_seconds": 11450.88,
+      "files": 911
+    },
+    "TEDX_pt": {
+      "seconds": 37.17,
+      "audio_seconds": 6096.96,
+      "files": 942
+    },
+    "FLEURS_ar": {
+      "seconds": 18.06,
+      "audio_seconds": 4685.47,
+      "files": 428
+    },
+    "TEDX_ar": {
+      "seconds": 33.78,
+      "audio_seconds": 3597.75,
+      "files": 906
+    }
+  }
+}

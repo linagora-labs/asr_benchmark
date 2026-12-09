@@ -195,6 +195,25 @@ benchmarks:
     trust_remote_code: true
     port: 8115
     language: en
+  # Cohere Transcribe 2 (2B) and Nano (450M): served by the vLLM Docker image of their model cards
+  # (vllm/vllm-openai:cohere-asr-v2, amd64 and arm64), that the benchmark starts and stops
+  # (vllm_command), with vLLM's default flags rather than the card's throughput tuning. Run as the
+  # user, so that the files written to the Hugging Face cache stay theirs. Transcript mode: verbatim
+  # (the default). No custom vocabulary: the 2B only, as a baseline.
+  - backend: vllm
+    model: CohereLabs/cohere-transcribe-2.0-vllm
+    served_model_name: CohereLabs/cohere-transcribe-2.0
+    trust_remote_code: true
+    port: 8125
+    language: en
+    vllm_command: &cohere_transcribe_2
+      - bash
+      - -c
+      - >-
+        exec docker run --rm --gpus all --ipc host --network host --user "$(id -u):$(id -g)"
+        -v "$HOME/.cache/huggingface:/hf" -e HF_HOME=/hf -e HOME=/tmp -e USER=asr
+        -e VLLM_USE_V2_MODEL_RUNNER=1 vllm/vllm-openai:cohere-asr-v2 "$@"
+      - docker-vllm
   # Luciole-1B-Audio-1.0: NeMo SALM (Parakeet encoder + Luciole-1B LLM) served by vLLM
   # with the SALM plugin of the NeMo fork of its model card (linagora-labs/NeMo, branch
   # luciole-1b-vllm-nemotron-fix), installed in the vLLM environment.

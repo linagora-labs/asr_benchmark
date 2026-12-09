@@ -1,0 +1,50 @@
+{
+  "language": "en",
+  "wer_language": "en",
+  "backend": "vllm",
+  "model": "CohereLabs/cohere-transcribe-2.0-vllm",
+  "served_model_name": "CohereLabs/cohere-transcribe-2.0",
+  "trust_remote_code": true,
+  "port": 8125,
+  "vllm_command": [
+    "bash",
+    "-c",
+    "exec docker run --rm --gpus all --ipc host --network host --user \"$(id -u):$(id -g)\" -v \"$HOME/.cache/huggingface:/hf\" -e HF_HOME=/hf -e HOME=/tmp -e USER=asr -e VLLM_USE_V2_MODEL_RUNNER=1 vllm/vllm-openai:cohere-asr-v2 \"$@\"",
+    "docker-vllm"
+  ],
+  "compute_rtf": false,
+  "server": "http://localhost",
+  "device": "cuda",
+  "launch": true,
+  "request_model": "CohereLabs/cohere-transcribe-2.0",
+  "gpu_memory_utilization": 0.6,
+  "extra_args": [],
+  "temperature": 0.0,
+  "endpoint": "transcriptions",
+  "max_tokens": 256,
+  "concurrency": 64,
+  "strip_diarization": true,
+  "startup_timeout": 2400,
+  "request_timeout": 600,
+  "env": {},
+  "log_file": "logs/vllm_CohereLabs-cohere-transcribe-2.0.log",
+  "input_manifest": "/tmp/manifest_2jczzh0c.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": false,
+  "transcription_time": {
+    "LibriSpeech_test-other": {
+      "seconds": 143.74,
+      "audio_seconds": 18999.15,
+      "files": 2932
+    },
+    "ContextualEarnings22_test": {
+      "seconds": 49.18,
+      "audio_seconds": 11565.0,
+      "files": 771
+    }
+  }
+}
