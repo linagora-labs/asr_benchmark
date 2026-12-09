@@ -1,0 +1,68 @@
+{
+    "num_data": 2932,
+    "duration": 18999.145,
+    "wer_nocasepunc": {
+        "del": 1.0488376971338127,
+        "ins": 3.428745780811991,
+        "sub": 4.305955491142089,
+        "hits": 94.6452068117241,
+        "count": 52439,
+        "wer": 8.783538969087893,
+        "ci95": [
+            8.261,
+            9.294
+        ]
+    },
+    "cer_nocasepunc": {
+        "del": 1.1622947718987238,
+        "ins": 3.6904898772061907,
+        "sub": 1.3781389190732796,
+        "hits": 97.45956630902799,
+        "count": 269639,
+        "wer": 6.230923568178194,
+        "ci95": [
+            5.78,
+            6.674
+        ]
+    },
+    "outputs": {
+        "empty": 0,
+        "filled": 2932,
+        "uppercase": 1477,
+        "punctuation": 2857
+    },
+    "contextual_biasing": {
+        "100": {
+            "nocasepunc": {
+                "precision": 97.674,
+                "recall": 82.555,
+                "f1": 89.481,
+                "tp": 4368,
+                "fp": 104,
+                "fn": 923,
+                "b_wer": 22.825,
+                "u_wer": 7.711,
+                "b_count": 5507,
+                "u_count": 46932,
+                "false_alarms": 242,
+                "false_alarms_per_hour": 45.855,
+                "list_size_mean": 101.8
+            },
+            "cased": {
+                "precision": 97.668,
+                "recall": 75.978,
+                "f1": 85.468,
+                "tp": 4020,
+                "fp": 96,
+                "fn": 1271,
+                "b_wer": 22.825,
+                "u_wer": 7.711,
+                "b_count": 5507,
+                "u_count": 46932,
+                "false_alarms": 242,
+                "false_alarms_per_hour": 45.855,
+                "list_size_mean": 101.8
+            }
+        }
+    }
+}

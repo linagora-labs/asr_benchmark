@@ -1,0 +1,33 @@
+{
+  "language": "en",
+  "wer_language": "en",
+  "backend": "faster-whisper",
+  "model": "TheStageAI/thewhisper-large-v3-turbo",
+  "precision": "float16",
+  "accurate": false,
+  "full_name": true,
+  "compute_rtf": false,
+  "vad": "false",
+  "device": "cuda",
+  "previous_text": false,
+  "batch_size": 1,
+  "input_manifest": "/tmp/manifest_d2fq42t2.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "word_timestamps": true,
+  "transcription_time": {
+    "LibriSpeech_test-other": {
+      "seconds": 985.7,
+      "audio_seconds": 18999.15,
+      "files": 2932
+    },
+    "ContextualEarnings22_test": {
+      "seconds": 353.95,
+      "audio_seconds": 11565.0,
+      "files": 771
+    }
+  }
+}

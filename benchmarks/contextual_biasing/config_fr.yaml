@@ -59,6 +59,13 @@ benchmarks:
     accurate: [false, true]
     full_name: true
     contextual_biasing: [null, pxslu25, pxslu25_ext, pxslu, pxslu_ext, pxslu25_upper, pxslu_upper]
+  # Fine-tune of large-v3-turbo, converted first: see benchmarks/sota/config.yaml
+  - backend: faster-whisper
+    model: TheStageAI/thewhisper-large-v3-turbo
+    precision: float16
+    accurate: [false, true]
+    full_name: true
+    contextual_biasing: [null, pxslu25, pxslu25_ext, pxslu, pxslu_ext, pxslu25_upper, pxslu_upper]
   # The same, with the terms separated by spaces instead of ", " (fewer tokens: more
   # of the list within the 223; result folders "...-spaces"). Run once: worse than with
   # commas (more false alarms and loops), left out of the page.

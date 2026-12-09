@@ -235,6 +235,10 @@ benchmarks:
     - large-v3
     - large-v3-turbo
     precision: float16
+  # Fine-tune of large-v3-turbo, converted first: see benchmarks/sota/config.yaml
+  - backend: faster-whisper
+    model: TheStageAI/thewhisper-large-v3-turbo
+    precision: float16
 
   # --- Added on 2026-11-28 from the Open ASR Leaderboard, not run yet (see benchmarks/sota/config.yaml) ---
   - backend: vllm

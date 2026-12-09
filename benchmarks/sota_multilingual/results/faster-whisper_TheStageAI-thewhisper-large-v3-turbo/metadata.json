@@ -1,0 +1,96 @@
+{
+  "backend": "faster-whisper",
+  "model": "TheStageAI/thewhisper-large-v3-turbo",
+  "precision": "float16",
+  "compute_rtf": false,
+  "vad": "false",
+  "device": "cuda",
+  "accurate": false,
+  "previous_text": false,
+  "batch_size": 1,
+  "input_manifest": "/tmp/manifest_crma68nx.jsonl",
+  "save_predictions": false,
+  "save_alignments": true,
+  "compute_latency": false,
+  "plot_monitoring": false,
+  "input_audios_paths": "",
+  "language": "ar",
+  "word_timestamps": true,
+  "transcription_time": {
+    "FLEURS_en": {
+      "seconds": 237.13,
+      "audio_seconds": 6359.84,
+      "files": 645
+    },
+    "Voxpopuli_en": {
+      "seconds": 664.36,
+      "audio_seconds": 17295.18,
+      "files": 1819
+    },
+    "CommonVoice_en": {
+      "seconds": 459.2,
+      "audio_seconds": 9370.16,
+      "files": 1586
+    },
+    "FLEURS_nl": {
+      "seconds": 164.58,
+      "audio_seconds": 3487.38,
+      "files": 364
+    },
+    "Voxpopuli_nl": {
+      "seconds": 471.33,
+      "audio_seconds": 9329.36,
+      "files": 1125
+    },
+    "FLEURS_it": {
+      "seconds": 386.07,
+      "audio_seconds": 12315.36,
+      "files": 854
+    },
+    "TEDX_it": {
+      "seconds": 356.64,
+      "audio_seconds": 6524.68,
+      "files": 946
+    },
+    "FLEURS_de": {
+      "seconds": 362.36,
+      "audio_seconds": 10544.88,
+      "files": 837
+    },
+    "TEDX_de": {
+      "seconds": 327.5,
+      "audio_seconds": 5351.81,
+      "files": 1029
+    },
+    "FLEURS_es": {
+      "seconds": 390.39,
+      "audio_seconds": 11095.8,
+      "files": 907
+    },
+    "TEDX_es": {
+      "seconds": 307.98,
+      "audio_seconds": 5916.52,
+      "files": 925
+    },
+    "FLEURS_pt": {
+      "seconds": 393.62,
+      "audio_seconds": 11450.88,
+      "files": 911
+    },
+    "TEDX_pt": {
+      "seconds": 325.68,
+      "audio_seconds": 6096.96,
+      "files": 942
+    },
+    "FLEURS_ar": {
+      "seconds": 223.91,
+      "audio_seconds": 4685.47,
+      "files": 428
+    },
+    "TEDX_ar": {
+      "seconds": 306.52,
+      "audio_seconds": 3597.75,
+      "files": 906
+    }
+  }
+}

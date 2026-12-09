@@ -1,0 +1,12 @@
+{
+  "ContextualEarnings22_test": {
+    "runaway": 0.1297016861219196,
+    "rtfx": 32.67410651221924,
+    "rtfx_approx": false
+  },
+  "LibriSpeech_test-other": {
+    "runaway": 0.0,
+    "rtfx": 19.274779344628183,
+    "rtfx_approx": false
+  }
+}
