@@ -2,6 +2,7 @@
 
     python tools/build_manifests.py [--output_folder benchmarks/sota/manifests]
     python tools/build_manifests.py --benchmark sota_multilingual  # FLEURS and mTEDx in other languages
+    python tools/build_manifests.py --datasets MLS_Facebook_french SUMM-RE  # only some of them
 """
 import argparse
 import json
@@ -52,11 +53,50 @@ def clean(text):
     return re.sub(r"\s+", " ", re.sub(r"[()\[\]]", "", text)).strip()
 
 
+def segment(row):
+    return Path(row["audio_filepath"]).stem, round(float(row.get("offset") or 0.0), 2)
+
+
+def fix_mls(row):
+    """MLS: the abbreviated titles of the books, lower-cased without their dot ("m elton"), are
+    read "monsieur": "m" -> "monsieur", "mm" -> "messieurs" ("mme", "mlle" are expanded by the
+    WER normalization). Except "l m", initials read "elle aime"."""
+    if segment(row) == ("5207_2928_000034", 0.0):
+        return row["text"]
+    text = re.sub(r"(?<![\w'])m(?![\w'])(?=\s)", "monsieur", row["text"])
+    return re.sub(r"(?<![\w'])mm(?![\w'])(?=\s)", "messieurs", text)
+
+
+# SUMM-RE, checked against the transcripts of the corpus (archive/ipu/automatic/v1)
+SUMMRE_TEXTS = {
+    ("039b_EDDH_107", 1332.9): "b a u m",  # spelled letters
+    ("077c_EBPH_182", 853.98): "tu veux commencer cet après-midi ce soir",  # "après-m(idi)", to listen to
+    ("102c_EBPH_222", 867.53): "avec m et m s",  # M&M's
+}
+SUMMRE_MONSIEUR = {("074c_EAPH_171", 103.6), ("051a_EARH_125", 447.36), ("053b_EDDH_126", 107.19)}  # the last two to listen to
+
+
+def fix_summre(row):
+    """SUMM-RE: "m'" was turned into "monsieur" upstream ("on monsieur a dit", "il monsieur' a dit"):
+    back to "m'", except the few real "monsieur"."""
+    key = segment(row)
+    if key in SUMMRE_TEXTS:
+        return SUMMRE_TEXTS[key]
+    if key in SUMMRE_MONSIEUR:
+        return row["text"]
+    return re.sub(r"\bmonsieur\b'?", "m'", row["text"])
+
+
+def fix_voxpopuli(row):
+    """VoxPopuli: "Mme" split ("M me Sartori"), and "M Neris" read "madame"."""
+    return re.sub(r"\bM me\b", "Mme", row["text"]).replace("féliciter M Neris", "féliciter Mme Neris")
+
+
 DATASETS = {
     "CommonVoice": dict(nemo=f"{NEMO}/CommonVoice/test.jsonl"),  # Common Voice 22.0
-    "MLS_Facebook_french": dict(nemo=f"{NEMO}/Multilingual_LibriSpeech/test.jsonl"),
-    "Voxpopuli": dict(nemo=f"{NEMO}/VoxPopuli/test.jsonl", normalize=normalize_numbers),
-    "SUMM-RE": dict(nemo=f"{NEMO}/SUMM-RE/test.jsonl"),
+    "MLS_Facebook_french": dict(nemo=f"{NEMO}/Multilingual_LibriSpeech/test.jsonl", fix=fix_mls),
+    "Voxpopuli": dict(nemo=f"{NEMO}/VoxPopuli/test.jsonl", normalize=normalize_numbers, fix=fix_voxpopuli),
+    "SUMM-RE": dict(nemo=f"{NEMO}/SUMM-RE/test.jsonl", fix=fix_summre),
     # private: the manifest with the texts goes to manifests/private/ (git-ignored), the tracked one
     # keeps the segments without their text
     "YouTubeFr_split6": dict(nemo=f"{NEMO}/YouTubeFr/test_split6.jsonl", normalize=normalize_youtube, private=True),
@@ -155,17 +195,25 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--benchmark", choices=BENCHMARKS, default="sota")
     parser.add_argument("--output_folder", type=Path, default=None, help="Default: benchmarks/<benchmark>/manifests")
+    parser.add_argument("--datasets", nargs="+", help="Only these datasets (default: all of the benchmark)")
     args = parser.parse_args()
 
     args.output_folder = args.output_folder or Path(f"benchmarks/{args.benchmark}/manifests")
     args.output_folder.mkdir(parents=True, exist_ok=True)
+    unknown = set(args.datasets or []) - set(BENCHMARKS[args.benchmark])
+    if unknown:
+        parser.error(f"Not in {args.benchmark}: {sorted(unknown)}")
     for name, conf in BENCHMARKS[args.benchmark].items():
+        if args.datasets and name not in args.datasets:
+            continue
         rows = load_nemo(conf["nemo"]) if "nemo" in conf else load_kaldi(conf["kaldi"])
         normalize = conf.get("normalize", lambda t: t)
         for row in rows:
             if "audio" in conf:
                 row["audio_filepath"] = to_placeholder(f"{conf['audio']}/{Path(row['audio_filepath']).stem}.wav")
             row.update(text=clean(normalize(row["text"])), split="test", name=name)
+            if "fix" in conf:  # errors of the references, after the normalization
+                row["text"] = conf["fix"](row)
         empty = [row for row in rows if not row["text"]]
         if empty:
             logger.info(f"{name}: {len(empty)} segments without reference removed")
