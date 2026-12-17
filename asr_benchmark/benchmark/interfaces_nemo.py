@@ -67,6 +67,12 @@ class NemoModel(Model):
             self.is_prompt_model = self.model_type is getattr(nemo_asr.models, "EncDecRNNTBPEModelWithPrompt", None)
         if self.model_type != type(self.model):
             raise ValueError(f"Model type mismatch {self.model_type} != {type(self.model)} for model {self.config['model']}")
+        # Precision of the weights (config dtype): NeMo loads them in float32. The memory of the
+        # float32 weights is given back, not kept in the cache of PyTorch.
+        if self.config["dtype"] != "float32":
+            self.model = self.model.to(getattr(torch, self.config["dtype"]))
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
         if self.config.get("ngram_model", None):
             import pyctcdecode
             self.model.change_decoding_strategy(decoder_type="ctc")
@@ -284,6 +290,7 @@ class NemoModel(Model):
 
     def add_defaults_to_config(self, config):
         config['vad'] = config.get('vad', 'false')
+        config['dtype'] = config.get('dtype', 'float32')
         config['device'] = config.get('device', 'cuda')
         config['num_threads'] = config.get('num_threads', DEFAULT_NUM_THREADS) if config['device'] == 'cpu' else None
         if self.is_prompt_model:

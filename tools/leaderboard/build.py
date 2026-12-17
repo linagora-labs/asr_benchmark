@@ -120,31 +120,75 @@ def dataset_info(stem):
             "selection_note": SELECTION.get(stem, (None, None))[1]}
 
 
-def speed(exp, rtf_results, model=None):
-    """RTFx (seconds of audio transcribed per second of computation), hardware, backend and
-    caveat (`rtf_note` of its model_info, filled by hand) of the speed run of `exp`: <rtf_results>/<exp>_rtf, from benchmarks/sota/config_rtf.yaml.
-    Without it, the speed run of the same `model` with another backend: config_rtf.yaml times
-    the audio LLMs through vLLM (faster) while their WER may come from transformers."""
-    if not rtf_results or not rtf_results.exists():
-        return None, None, None, None
-    exp_rtf = rtf_results / f"{exp.name}_rtf"
-    if not (exp_rtf / "metadata.json").exists():
-        same_model = [
-            p.parent for p in sorted(rtf_results.glob("*/metadata.json"))
-            if model and json.loads(p.read_text(encoding="utf-8")).get("model") == model
-        ]
-        if len(same_model) != 1:  # none, or ambiguous (several variants of the model)
-            return None, None, None, None
-        exp_rtf = same_model[0]
+def _speed_run(run):
+    """Measures of one speed run (results folder): its precision, RTFx, and memory when measured
+    (peaks once loaded, and while loading). A run whose measurement was taken while other jobs
+    used the machine (memory "valid": false) gives None."""
+    meta = json.loads((run / "metadata.json").read_text(encoding="utf-8"))
+    memory = meta.get("memory")
+    if memory and not memory.get("valid"):
+        return None
     audio = compute = 0
-    for pred_file in (exp_rtf / "predictions").glob("*.json"):
+    for pred_file in (run / "predictions").glob("*.json"):
         for row in json.loads(pred_file.read_text(encoding="utf-8")).values():
             if row.get("prediction_duration"):
                 audio += row["audio_duration"]
                 compute += row["prediction_duration"]
+    variant = {
+        # Precision: that of the config (precision or dtype), as reported by the vLLM server
+        "precision": meta.get("precision_tag") or meta.get("precision") or meta.get("dtype"),
+        "rtfx": round(audio / compute, 1) if compute else None,
+    }
+    if memory:
+        peaks = memory["peaks"]
+        variant |= {
+            "gpu_gb": peaks.get("run", {}).get("gpu_gb"), "ram_gb": peaks.get("run", {}).get("ram_gb"),
+            "load_gpu_gb": peaks.get("load", {}).get("gpu_gb"), "load_ram_gb": peaks.get("load", {}).get("ram_gb"),
+            "kv_cache_gb": meta.get("kv_cache_gb"),
+            "software": meta.get("software"),
+        }
+    return variant
+
+
+def speed(exp, rtf_results, model=None):
+    """Speed and memory of `exp`, from its speed runs (benchmarks/sota/config_rtf.yaml):
+    <rtf_results>/<exp>_rtf, and <rtf_results>/<exp>_rtf_<precision> for the other precisions
+    measured (the first precision of the config is the one of the WER runs). Without them, the
+    speed runs of the same `model` with another backend: config_rtf.yaml times the audio LLMs
+    through vLLM (faster) while their WER may come from transformers.
+    Returns None, or {"variants": [measures of each precision, the reference one first (see
+    _speed_run)], "hardware", "backend", "note": caveat (`rtf_note` of its model_info, filled by hand)}."""
+    if not rtf_results or not rtf_results.exists():
+        return None
+    exp_rtf = rtf_results / f"{exp.name}_rtf"
+    if not (exp_rtf / "metadata.json").exists():
+        same_model = [
+            p.parent for p in sorted(rtf_results.glob("*/metadata.json"))
+            if model and (m := json.loads(p.read_text(encoding="utf-8"))).get("model") == model and not m.get("precision_tag")
+        ]
+        if len(same_model) != 1:  # none, or ambiguous (several variants of the model)
+            return None
+        exp_rtf = same_model[0]
     meta = json.loads((exp_rtf / "metadata.json").read_text(encoding="utf-8"))
-    return ((round(audio / compute, 1) if compute else None), meta.get("device_name") or meta.get("device"),
-            meta.get("backend"), (meta.get("model_info") or {}).get("rtf_note"))
+    note = (meta.get("model_info") or {}).get("rtf_note")
+    # `rtf_from` (model_info, filled by hand): speed run of another model whose measures apply to this
+    # one (same architecture run with the same pipeline), when this model's own run is not representative.
+    rtf_from = (meta.get("model_info") or {}).get("rtf_from")
+    if rtf_from:
+        exp_rtf = rtf_results / rtf_from
+        meta = json.loads((exp_rtf / "metadata.json").read_text(encoding="utf-8"))
+    runs = [exp_rtf] + sorted(
+        p for p in rtf_results.glob(f"{exp_rtf.name}_*")
+        if (p / "metadata.json").exists()
+        and json.loads((p / "metadata.json").read_text(encoding="utf-8")).get("precision_tag") == p.name[len(exp_rtf.name) + 1:]
+    )
+    variants = [v for v in map(_speed_run, runs) if v and v["rtfx"]]
+    if not variants:
+        return None
+    return {"variants": variants, "hardware": meta.get("device_name") or meta.get("device"),
+            "backend": meta.get("backend"), "note": note}
+
+
 HISTOGRAM_BIN = 2  # seconds, durations histogram of the test sets
 # Runs (folder names) left out of the page and of the cards, except their own card (highlight)
 EXCLUDED_RUNS = {"nemo_linagora-linto-stt-fr-fastconformer_decoder-rnnt"}
@@ -244,7 +288,11 @@ def model_entry(exp, rtf_results=None, info_from=None):
     # License, size and languages: filled by tools/fill_model_info.py.
     hf = info.get("hf") or display
     url = f"https://huggingface.co/{hf}" if "/" in hf and not hf.startswith(("/", ".", "~")) else None
-    rtfx, hardware, rtf_backend, rtf_note = speed(exp, rtf_results, model)
+    measures = speed(exp, rtf_results, model) or {}
+    variants = measures.get("variants") or []
+    rtfx = variants[0]["rtfx"] if variants else None
+    rtf_backend, rtf_note, hardware = measures.get("backend"), measures.get("note"), measures.get("hardware")
+    vram = [v["gpu_gb"] for v in variants if v.get("gpu_gb") is not None]
     scores, outputs = {}, [0, 0, 0]  # outputs: non-empty, with an uppercase letter, with a punctuation mark
     for perf_file in sorted((exp / "performances").glob("*.json")):
         perf = json.loads(perf_file.read_text(encoding="utf-8"))
@@ -269,11 +317,15 @@ def model_entry(exp, rtf_results=None, info_from=None):
         "license": info.get("license"),
         "params": info.get("params"),
         "languages": info.get("languages"),
+        "languages_note": info.get("languages_note"),  # caveat on the languages, shown with an asterisk
         "architecture": info.get("architecture"),  # Encoder | Encoder-decoder | Audio LLM
         "streaming": info.get("streaming"),
         "task": info.get("task"),  # ASR | ASR/AST | Multi
         "language_control": language_control(name, info.get("languages")),
-        "rtfx": rtfx,
+        "rtfx": rtfx,  # at the reference precision (that of the WER runs)
+        "rtfx_range": [min(v["rtfx"] for v in variants), max(v["rtfx"] for v in variants)] if variants else None,
+        "vram_range": [min(vram), max(vram)] if vram else None,  # peak GPU memory once loaded, in GB
+        "speed_variants": variants,  # measures of each precision (hover)
         "hardware": hardware,
         "rtf_backend": rtf_backend if rtf_backend != backend else None,  # set when timed with another backend
         "rtf_note": rtf_note,  # caveat on the speed measure, shown with a warning sign

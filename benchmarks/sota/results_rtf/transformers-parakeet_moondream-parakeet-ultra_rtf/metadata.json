@@ -46,6 +46,7 @@
       "el",
       "mt"
     ],
-    "rtf_note": "Not representative: timed with transformers (step-by-step greedy decoding, float32), moondream's Photon runtime not being usable on this aarch64 GPU"
+    "rtf_note": "RTFx of nvidia/parakeet-tdt-0.6b-v3 with NeMo: same architecture, its weights converted to NeMo transcribe identically (with transformers, its own run gives 72×)",
+    "rtf_from": "nemo_nvidia-parakeet-tdt-0.6b-v3_rtf"
   }
 }

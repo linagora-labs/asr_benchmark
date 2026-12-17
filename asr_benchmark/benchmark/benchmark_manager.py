@@ -18,6 +18,7 @@ from asr_benchmark.utils import logger
 from asr_benchmark.utils.prediction_counts import OUTPUTS_KEY, output_counts
 from ssak.utils.wer import compute_wer
 from ssak.utils.monitoring import Monitoring
+from asr_benchmark.utils import resource_monitor
 
 PATH_TO_WARMUP_FILE = "examples/bonjour.wav"
 
@@ -35,6 +36,12 @@ def check_if_benched(output_folder, input_file, config, debug):
     all_data = utils.get_data(input_file, config['input_audios_paths'])
     benched = dict()
     compute_rtf = config.get("compute_rtf", True)
+    # Memory measured with the speed (measure_memory): a run without its memory measurement
+    # (older runs, or interrupted ones) is done again in full, so that its RTFx and its memory
+    # come from the same run.
+    remeasure = measures_memory(config) and memory_of_run(output_path) is None
+    if remeasure:
+        logger.info(f"No memory measurement in {output_path}: all its segments are transcribed again")
 
     predictions_dir = output_path / "predictions"
     for dataset_file in predictions_dir.iterdir():
@@ -56,7 +63,7 @@ def check_if_benched(output_folder, input_file, config, debug):
         dataset, id = row['name'], row['id']
         if dataset not in data:
             data[dataset] = []
-        if debug or id not in benched.get(dataset, {}):
+        if debug or remeasure or id not in benched.get(dataset, {}):
             data[dataset].append(row)
         elif compute_rtf and "rtf" not in benched[dataset][id]:
             data[dataset].append(row)
@@ -84,6 +91,93 @@ def hide_home(value):
     if isinstance(value, dict):
         return {k: hide_home(v) for k, v in value.items()}
     return value
+
+
+def measures_memory(config):
+    """Whether the run measures the memory (measure_memory, with compute_rtf), which needs a
+    model run by the harness (not a server started apart, launch: false)."""
+    return bool(config.get("measure_memory") and config.get("compute_rtf", True) and config.get("launch", True))
+
+
+def memory_of_run(output_path):
+    """Memory measurement of a finished run ("memory" of its metadata.json), None if there is none."""
+    metadata_file = Path(output_path) / "metadata.json"
+    if not metadata_file.exists():
+        return None
+    return json.loads(metadata_file.read_text(encoding="utf-8")).get("memory")
+
+
+class MemoryMeasure:
+    """Peak GPU memory and RAM of a run (see resource_monitor): while the model loads ("load"),
+    then while it transcribes, warm-up included ("run"). The machine must be idle before
+    (wait_idle: wait for it, else fail) and is checked again after: a measurement taken while
+    other jobs ran is marked invalid. Thresholds: idle_thresholds (see
+    resource_monitor.busy_reasons)."""
+
+    def __init__(self, config):
+        self.thresholds = resource_monitor.DEFAULT_IDLE_THRESHOLDS | (config.get("idle_thresholds") or {})
+        self.wait = bool(config.get("wait_idle", False))
+
+    def start(self):
+        self.before = resource_monitor.wait_until_idle(self.thresholds, wait=self.wait)
+        self.monitor = resource_monitor.MemoryMonitor().start()
+        self.monitor.phase("load")
+
+    def phase(self, name):
+        self.monitor.phase(name)
+
+    def stop(self):
+        """The measurement, after the model is stopped (cleanup)."""
+        peaks, matching, foreign = self.monitor.stop()
+        if matching is None:  # no GPU process seen: the GPU memory is unknown
+            for peak in peaks.values():
+                peak["gpu_gb"] = peak["total_gb"] = None
+        # Our own processes are left out (a model of this process stays loaded after cleanup()).
+        # A server stopped by cleanup() can take a few seconds to release the GPU.
+        import psutil
+        own = psutil.Process()
+        own_pids = [own.pid] + [p.pid for p in own.children(recursive=True)]
+        for _ in range(6):
+            after = resource_monitor.machine_activity(exclude_pids=own_pids)
+            reasons = resource_monitor.busy_reasons(after, **self.thresholds)
+            if not reasons:
+                break
+            time.sleep(10)
+        if foreign:
+            reasons.append(f"GPU processes of other jobs during the run: {foreign}")
+        if reasons:
+            logger.warning("Memory measurement marked invalid: " + "; ".join(reasons))
+        return {
+            "peaks": peaks,  # {"load": {"gpu_gb", "ram_gb", "total_gb"}, "run": {...}}
+            "gpu_process_matching": matching,
+            "devices": resource_monitor.device_info(),
+            "machine_before": self.before,
+            "machine_after": after,
+            "valid": not reasons,
+            "invalid_reasons": reasons,
+        }
+
+
+# Packages that run the models of a backend in this process (default: torch and transformers).
+# The vLLM backend reports the version of its server (server_versions).
+BACKEND_PACKAGES = {
+    "nemo": ("torch", "nemo_toolkit"),
+    "faster-whisper": ("faster_whisper", "ctranslate2"),
+    "vllm": (),
+}
+
+
+def software_versions(model):
+    """Versions of the packages that run the model: those of this process, and those the
+    backend reports for a server (e.g. the vLLM of `vllm serve`)."""
+    from importlib.metadata import PackageNotFoundError, version
+    versions = {}
+    for package in BACKEND_PACKAGES.get(model.config.get("backend"), ("torch", "transformers")):
+        try:
+            versions[package] = version(package)
+        except PackageNotFoundError:
+            pass
+    return versions | (getattr(model, "server_versions", None) or {})
 
 
 def make_perf_file(row):
@@ -385,9 +479,14 @@ def bench_model(config, input_manifest, output_folder, debug=False):
         logger.info(f"Skipping {dataset}: no contextual biasing list '{config['contextual_biasing']}'")
         del data[dataset]
     if len(data)>0:
+        memory = MemoryMeasure(config) if measures_memory(config) else None
+        if memory:
+            memory.start()
         model = get_model(config)
         model.load()
         n_params = model.count_parameters()
+        if memory:
+            memory.phase("run")
         # Some backends need a language for the warm-up (Canary without `language` in the config)
         model.set_language(next(iter(data.values()))[0].get("language"))
         audio = model.load_audio(PATH_TO_WARMUP_FILE)
@@ -415,6 +514,9 @@ def bench_model(config, input_manifest, output_folder, debug=False):
             }
         model.cleanup()
         metadata = model.get_metadata()
+        if memory:
+            metadata["memory"] = memory.stop()
+            metadata["software"] = software_versions(model)
         # model_info (license, size, languages: tools/fill_model_info.py, or edited by hand)
         # is not part of the config: keep it across reruns. The size is counted on the
         # loaded model when the API cannot give it (e.g. .nemo checkpoints, no safetensors).
@@ -433,9 +535,35 @@ def bench_model(config, input_manifest, output_folder, debug=False):
         logger.info(f"Skipping transcriptions, it has already been transcribed")
     process_wer(output_folder, config)
 
+def _bench_model_process(config, input_manifest, output_folder, debug, log_file):
+    """Body of the process of bench_model_in_subprocess (logs appended to those of the parent)."""
+    if log_file:
+        from asr_benchmark.utils import setup_logging
+        setup_logging(log_file)
+    bench_model(config, input_manifest, output_folder, debug)
+
+
+def bench_model_in_subprocess(config, input_manifest, output_folder, debug=False):
+    """bench_model in a new process: the memory measured is that of this model only, not of the
+    models loaded before it in the same process (their CUDA context and cached memory)."""
+    import logging
+    import multiprocessing
+    log_file = next((h.baseFilename for h in logging.getLogger().handlers if isinstance(h, logging.FileHandler)), None)
+    process = multiprocessing.get_context("spawn").Process(
+        target=_bench_model_process, args=(config, input_manifest, output_folder, debug, log_file))
+    process.start()
+    process.join()
+    if process.exitcode != 0:
+        raise RuntimeError(f"The run of {output_folder} failed (exit code {process.exitcode}), see the log above")
+
+
 # List values that are a setting, not a grid to expand (vllm_command: a command line, e.g. a
 # `docker run` wrapped in `bash -c`)
 NOT_EXPANDED = ("languages", "vllm_command")
+# Keys of the precision of the backends. A list of precisions (e.g. precision: [float16,
+# float32, int8]) gives one run per precision: the first one keeps the usual results folder,
+# the others get the precision in their folder name (precision_tag, see Model.get_full_folder_name).
+PRECISION_KEYS = ("precision", "dtype")
 
 
 def make_configs(configs):
@@ -443,11 +571,12 @@ def make_configs(configs):
     new_configs = []
     for config in configs["benchmarks"]:
         keys, values = zip(*config.items())
-        all_combinations = [
-            main_config | dict(zip(keys, prod))
-            for prod in product(*[v if isinstance(v, list) and k not in NOT_EXPANDED else [v] for k, v in zip(keys, values)])
-        ]
-        new_configs.extend(all_combinations)
+        for prod in product(*[v if isinstance(v, list) and k not in NOT_EXPANDED else [v] for k, v in zip(keys, values)]):
+            new_config = main_config | dict(zip(keys, prod))
+            for key in PRECISION_KEYS:
+                if isinstance(config.get(key), list) and new_config[key] != config[key][0]:
+                    new_config["precision_tag"] = new_config[key]
+            new_configs.append(new_config)
     return new_configs
 
 
@@ -488,9 +617,12 @@ def launch_benchmark(
         (config_output / "performances").mkdir(parents=True, exist_ok=True)
         try:
             start = time.time()
-            bench_model(
-                config, config["input_manifest"], str(config_output), debug
-            )
+            if measures_memory(config):
+                bench_model_in_subprocess(config, config["input_manifest"], str(config_output), debug)
+            else:
+                bench_model(
+                    config, config["input_manifest"], str(config_output), debug
+                )
             end = time.time()
             logger.info(f"Finished benching {bench_id} after {end-start:.0f}sec")
         except Exception as e:

@@ -284,7 +284,7 @@ function selectDatasets() {
   const view = multi() ? "#multilingual" : state.language;
   state.selected = selections[view] ||= new Set(shownDatasets()
     .filter(d => !(multi() && UNSELECTED.has(d.language)) && !isCommonVoice(d)).map(d => d.id));
-  if (!shownDatasets().some(d => d.id === state.sort)) state.sort = state.sort === "rank" || state.sort in { params: 1, rtfx: 1 } ? state.sort : null;
+  if (!shownDatasets().some(d => d.id === state.sort)) state.sort = state.sort === "rank" || state.sort in { params: 1, rtfx: 1, vram: 1 } ? state.sort : null;
   const button = d => `<button data-id="${esc(d.id)}" aria-pressed="${state.selected.has(d.id)}">${esc(d.name)}${cvMark(d, false)}</button>`;
   // Multilingual tab: one row per language, starting with a button that toggles the whole language
   const languagesShown = [...new Set(shownDatasets().map(d => d.language))];
@@ -395,7 +395,9 @@ function renderSpeedSet(testsetBins) {
   document.getElementById("speed-notes").innerHTML = `
     <p><b>RTFx</b> (inverse real-time factor), French and Multilingual ASR tabs: seconds of audio transcribed per second of computation, higher is faster.<br>
       Measured on ${int(t.utterances)} segments ranging from ${Math.round(t.min_seconds)} to ${Math.round(t.max_seconds)} s, listed in <a href="${DATA.repo}/blob/main/benchmarks/sota/manifest_rtf.jsonl">manifest_rtf.jsonl</a>.<br>
-      No batching, only the transcription is timed. Batched inference can reach a much higher RTFx (throughput).${set.hardware.length ? `<br>GPU: ${esc(set.hardware.join(", "))}` : ""}</p>`;
+      No batching, only the transcription is timed. Batched inference can reach a much higher RTFx (throughput).${set.hardware.length ? `<br>GPU: ${esc(set.hardware.join(", "))}` : ""}</p>
+    <p><b>VRAM</b>: peak GPU memory of the processes of the model once it is loaded, while it transcribes these segments, read per process with NVML. For the models served by vLLM, the KV cache is sized for one request of maximum length rather than as a fraction of the GPU memory. The RAM given on hover is that of the processes of the benchmark, which leaves out a server run in a Docker container (Cohere Transcribe 2). On a unified-memory device such as the DGX Spark, the GPU memory and the RAM come from the same memory.<br>
+      <b>Precisions</b>: a model is measured in the precisions its software offers out of the box (float32, float16 or bfloat16, and int8 for CTranslate2 / faster-whisper), and its RTFx and VRAM go from the worst to the best of them; the models served by vLLM, in their default precision only. Hover over the values for the measures of each precision, the peak RAM, the peaks while loading and the software versions. The scores (WER, CER) are those of the first precision listed on hover.</p>`;
 }
 
 // Mean of the per-test-set scores; its ± combines the per-set half-widths as independent errors.
@@ -441,15 +443,30 @@ function cell(value, pm, cls, title) {
 
 // Model info columns, after the test sets. sort: sortable by its header (key in byInfo).
 const speedTitle = m => [m.hardware && `On ${m.hardware}`, m.rtf_backend && `timed with ${m.rtf_backend}`].filter(Boolean).join(", ");
+// [min, max] as "min–max" (one value when they are equal)
+const rangeText = (r, fmt) => fmt(r[0]) === fmt(r[1]) ? fmt(r[0]) : `${fmt(r[0])}–${fmt(r[1])}`;
+// Measures of each precision of the speed runs, for the hover
+const speedDetails = m => (m.speed_variants || []).map(v => [
+  `${v.precision || "default precision"}: RTFx ${Math.round(v.rtfx)}×` +
+    (v.gpu_gb != null ? `, GPU memory ${f1(v.gpu_gb)} GB, RAM ${f1(v.ram_gb)} GB` : "") +
+    (v.load_gpu_gb != null ? ` (while loading: GPU memory ${f1(v.load_gpu_gb)} GB, RAM ${f1(v.load_ram_gb)} GB)` : "") +
+    (v.kv_cache_gb != null ? `, vLLM KV cache of ${f1(v.kv_cache_gb)} GB` : ""),
+  v.software ? "  " + Object.entries(v.software).map(([k, x]) => `${k} ${String(x).split("+")[0]}`).join(", ") : "",
+].filter(Boolean).join("\n")).join("\n");
+const speedHover = m => [speedTitle(m), speedDetails(m), m.rtf_note].filter(Boolean).join("\n");
 const INFO = [
   { key: "rtfx", label: "RTFx", sub: "speed", sort: true,
-    title: "Seconds of audio transcribed per second of computation (higher is faster). Sort by speed",
-    cell: m => m.rtfx != null ? `<td class="info" title="${esc([speedTitle(m), m.rtf_note].filter(Boolean).join("\n"))}">${Math.round(m.rtfx)}×${m.rtf_note ? " ⚠️" : ""}</td>`
+    title: "Seconds of audio transcribed per second of computation (higher is faster), from the slowest to the fastest precision measured. Sort by speed (fastest precision)",
+    cell: m => m.rtfx != null ? `<td class="info" title="${esc(speedHover(m))}">${m.rtfx_range ? rangeText(m.rtfx_range, x => Math.round(x)) : Math.round(m.rtfx)}×${m.rtf_note ? " ⚠️" : ""}</td>`
                               : `<td class="info muted" title="Not measured yet">—</td>` },
+  { key: "vram", label: "VRAM", sub: "GB", sort: true,
+    title: "Peak GPU memory once the model is loaded, from the lightest to the heaviest precision measured. Sort by memory (lightest precision)",
+    cell: m => m.vram_range ? `<td class="info" title="${esc(speedHover(m))}">${rangeText(m.vram_range, f1)}${m.rtf_note ? " ⚠️" : ""}</td>`
+                            : `<td class="info muted" title="Not measured yet">—</td>` },
   { key: "params", label: "Size", sub: "parameters", sort: true, title: "Number of parameters. Sort by size",
     cell: m => `<td class="info">${m.params ? params(m.params) : "—"}</td>` },
   { key: "languages", start: true, label: "Languages", title: "Languages supported according to the model card",
-    cell: m => `<td class="left info wrap languages" title="${esc(m.languages ? m.languages.join(" ") : "Not listed in the model card")}">${languagesHtml(m.languages)}</td>` },
+    cell: m => `<td class="left info wrap languages" title="${esc((m.languages ? m.languages.join(" ") : "Not listed in the model card") + (m.languages_note ? "\n* " + m.languages_note : ""))}">${languagesHtml(m.languages)}${m.languages_note ? "*" : ""}</td>` },
   { key: "language_control", label: "Language", sub: "auto / forced",
     title: "auto: the model detects the language (+ ID: and returns it). forced: the language can be given. prompted: it can only be asked in the prompt (instruction to the model). —: model of one language",
     cell: m => { const [text, title] = languageControl(m.language_control); return `<td class="left info" title="${esc(title)}">${text}</td>`; } },
@@ -512,7 +529,9 @@ function render() {
   });
   const sortBy = datasets.find(d => d.id === state.sort);  // undefined: sort by the average or the rank
   const byRank = state.sort === "rank";
-  const byInfo = { params: m => m.params, rtfx: m => m.rtfx != null ? -m.rtfx : null }[state.sort];  // RTFx: fastest first
+  // RTFx: fastest first (fastest precision); VRAM: lightest first (lightest precision)
+  const byInfo = { params: m => m.params, rtfx: m => m.rtfx != null ? -(m.rtfx_range ? m.rtfx_range[1] : m.rtfx) : null,
+                   vram: m => m.vram_range ? m.vram_range[0] : null }[state.sort];
   const sortedId = byRank || byInfo ? state.sort : sortBy ? sortBy.id : "";
   const rows = shownModels().filter(shownModel).map(m => ({ m, avg: average(m, datasets) }));
   const ranks = averageRanks(rows.filter(r => r.avg).map(r => r.m), datasets);
@@ -827,8 +846,8 @@ function renderNotes() {
     ],
     "Models and columns": [
       `Click a column header to sort the table. The line under the name of a model gives its variant (if any) and the software that runs it: a model can be there several times.`,
-      `<b>RTFx</b>: speed, in seconds of audio transcribed per second,${gpu ? `${gpu},` : ""} one segment at a time (<a href="#test-sets-speed">details</a>).`,
-      `<b>Size</b> (parameters), <b>License</b> and <b>Languages</b> come from the model cards. Languages: their list, with their number beyond 5; beyond 8, <i>multilingual</i> and their number (hover over it for the list).`,
+      `<b>RTFx</b>: speed, in seconds of audio transcribed per second,${gpu ? `${gpu},` : ""} one segment at a time (<a href="#test-sets-speed">details</a>). <b>VRAM</b>: peak GPU memory in GB once the model is loaded. For a model measured in several precisions, both go from the worst to the best case, float32 being usually the slowest and the heaviest (hover over the values for each precision).`,
+      `<b>Size</b> (parameters), <b>License</b> and <b>Languages</b> come from the model cards. Languages: their list, with their number beyond 5; beyond 8, <i>multilingual</i> and their number (hover over it for the list); <b>*</b> when the number given by the card is not specific to speech (it counts text languages), the languages supported for audio input not being documented (Gemma 4).`,
       `<b>Language</b>: <i>auto</i> when the model detects the language (<i>auto + ID</i>: and returns the detected language with the transcript), <i>forced</i> when the language can be given (a parameter, or a language field documented for the prompt), <i>prompted</i> when it can only be asked in an instruction of the prompt, how well it is followed not being documented; — for the models of one language. From the model cards.`,
       `<b>Scope</b>: what the model is made for, <i>ASR</i> (transcription only), <i>ASR/AST</i> (transcription and speech translation) or <i>multitask</i> (general audio tasks).`,
       `<b>Architecture</b>: <i>encoder</i> (CTC or transducer decoding), <i>encoder-decoder</i> (attention decoder) or <i>audio LLM</i> (audio encoder and LLM decoder); <i>streaming</i> models are transcribed offline here, which penalizes them.`,

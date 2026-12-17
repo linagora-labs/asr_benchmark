@@ -120,7 +120,7 @@ python tools/leaderboard/build.py --results RESULTS_DIR --manifest MANIFEST --ou
 ```
 `--rtf_results` / `--rtf_manifest` add the RTFx column and the speed-runs description (optional).
 
-For a new model, fill `model_info` in its `metadata.json` with `tools/fill_model_info.py`, then by hand (`architecture`, `task`, `streaming`, `wer_note`, `rtf_note`, `prompt_source`).
+For a new model, fill `model_info` in its `metadata.json` with `tools/fill_model_info.py`, then by hand (`architecture`, `task`, `streaming`, `wer_note`, `rtf_note`, `languages_note`, `prompt_source`).
 
 ## LinTO STT FR Fastconformer benchmark
 

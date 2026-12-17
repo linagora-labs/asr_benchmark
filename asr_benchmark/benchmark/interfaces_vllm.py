@@ -24,6 +24,23 @@ logger = logging.getLogger(__name__)
 _BRACKET_RE = re.compile(r"\[[^\]]*\]")
 _THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL)
 
+# Memory measurement (measure_memory): the KV cache is sized for one request of the maximum
+# length (max_model_len) rather than as a fraction of the device memory, so that the measured
+# memory does not depend on the device. A first start with a tiny KV cache makes vLLM report
+# the size it needs ("... GiB KV cache is needed"), used for the measured start.
+GIB = 1024 ** 3
+PROBE_KV_CACHE_GB = 1 / 64
+# Maximum length (tokens) of a request in the memory measurement, when the config gives none
+# (--max-model-len in extra_args): enough for a segment of 30 s and its transcript, while the
+# default of vLLM (the context of the model, up to tens of thousands of tokens) would make the
+# KV cache of one request weigh more than the weights of a small model.
+MEMORY_MAX_MODEL_LEN = 4096
+_KV_NEEDED_RE = re.compile(r"\(?([\d.]+) GiB KV cache is needed")
+# Version and precision of the server, read from its log
+_VERSION_RE = re.compile(r"LLM engine \(v([^)\s]+)\)")
+_MAX_LEN_RE = re.compile(r"max_seq_len=(\d+)")
+_DTYPE_RE = re.compile(r"dtype=torch\.(\w+)")
+
 
 class VllmTranscriptionModel(Model):
     """Backend for any model served by vLLM's OpenAI-compatible
@@ -95,6 +112,26 @@ class VllmTranscriptionModel(Model):
                 ) from e
 
     def _launch_server(self) -> None:
+        self.kv_cache_gb = None
+        if self.config.get("measure_memory") and self.config.get("compute_rtf"):
+            self._start_server(PROBE_KV_CACHE_GB)
+            self._terminate_server()
+            needed = _KV_NEEDED_RE.findall(Path(self.config["log_file"]).read_text(errors="replace"))
+            if not needed:
+                raise RuntimeError(f"vLLM did not report the KV cache size it needs; see {self.config['log_file']}")
+            # A margin for the rounding of the reported size
+            self.kv_cache_gb = float(needed[-1]) * 1.02 + 0.02
+            logger.info(f"vLLM needs {needed[-1]} GiB of KV cache for one request: starting again with {self.kv_cache_gb:.2f} GiB")
+        self._start_server(self.kv_cache_gb, probe=False)
+        log = Path(self.config["log_file"]).read_text(errors="replace")
+        version, dtype, max_len = _VERSION_RE.findall(log), _DTYPE_RE.findall(log), _MAX_LEN_RE.findall(log)
+        self.server_versions = {"vllm": version[0]} if version else {}
+        self.server_dtype = dtype[0] if dtype else None
+        self.server_max_model_len = int(max_len[0]) if max_len else None
+
+    def _start_server(self, kv_cache_gb=None, probe=True) -> None:
+        """Start the server and wait until it is ready. probe (with kv_cache_gb): a start
+        expected to fail, its KV cache being too small; returns when the server has exited."""
         self._check_port_free()
         cmd = list(self.config["vllm_command"]) + [self.config["model"], "--port", str(self.config["port"])]
         if self.config["trust_remote_code"]:
@@ -104,6 +141,10 @@ class VllmTranscriptionModel(Model):
         if self.config["gpu_memory_utilization"] is not None:
             cmd += ["--gpu-memory-utilization", str(self.config["gpu_memory_utilization"])]
         cmd += list(self.config["extra_args"])
+        if kv_cache_gb is not None:
+            cmd += ["--kv-cache-memory-bytes", str(int(kv_cache_gb * GIB))]
+            if not any(str(a).startswith("--max-model-len") for a in self.config["extra_args"]):
+                cmd += ["--max-model-len", str(MEMORY_MAX_MODEL_LEN)]
 
         self._log = open(self.config["log_file"], "w")
         self._log.write(" ".join(str(c) for c in cmd) + "\n")
@@ -123,6 +164,13 @@ class VllmTranscriptionModel(Model):
         # load() (e.g. in the RTF loop) can't leave it orphaned on the GPU. Idempotent
         # with cleanup(): _terminate_server() no-ops once the process is gone.
         atexit.register(self._terminate_server)
+        if probe and kv_cache_gb is not None:
+            try:
+                self._wait_until_ready()
+            except RuntimeError:  # exited early, as expected
+                return
+            raise RuntimeError(f"vLLM started with a KV cache of {kv_cache_gb} GiB, expected to be too small; "
+                               f"see {self.config['log_file']}")
         try:
             self._wait_until_ready()
         except BaseException:
@@ -418,6 +466,13 @@ class VllmTranscriptionModel(Model):
             metadata.pop("extra_body", None)
         if not metadata.get("transcription_prompt"):
             metadata.pop("transcription_prompt", None)
+        # Measured by the server (memory measurement): its KV cache and precision
+        if getattr(self, "kv_cache_gb", None) is not None:
+            metadata["kv_cache_gb"] = round(self.kv_cache_gb, 3)
+        if getattr(self, "server_dtype", None):
+            metadata["dtype"] = self.server_dtype
+        if getattr(self, "server_max_model_len", None):
+            metadata["max_model_len"] = self.server_max_model_len
         return metadata
 
     def biasing_folder_params(self):

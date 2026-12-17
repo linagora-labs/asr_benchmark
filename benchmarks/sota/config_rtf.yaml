@@ -10,6 +10,14 @@ skip_errors: False
 save_alignments: False
 save_predictions: False
 startup_timeout: 7200
+# Memory (VRAM column): peak memory of each run, measured in its own process on an idle machine
+# (wait_idle: wait for the other jobs to end). For the vLLM models, the KV cache is sized for one
+# request of maximum length (4096 tokens when extra_args gives no --max-model-len).
+measure_memory: True
+wait_idle: True
+# Precisions: each model is measured in those its software offers out of the box, listed in its
+# precision key (precision or dtype). The first one is that of the WER runs (config.yaml); the
+# others get their own results folder (<run>_rtf_<precision>). vLLM models: default precision only.
 
 benchmarks:
   - backend: vllm
@@ -113,14 +121,17 @@ benchmarks:
   - backend: ark-asr
     model: Edge0/ARK-ASR-3B
     prompt: Transcris cet audio en français.
+    dtype: [bfloat16, float32]
   - backend: kyutai-stt
     model: kyutai/stt-1b-en_fr-trfs
+    dtype: [bfloat16, float32]
   - backend: hojo-asr
     model: HojoAI/Hojo-ASR-Multi-V1
   # vLLM only feeds it through /v1/realtime
   - backend: transformers-voxtral-realtime
     model: mistralai/Voxtral-Mini-4B-Realtime-2602
     language: fr
+    dtype: [float16, float32]
   - backend: vllm
     model: Qwen/Qwen3-ASR-1.7B
     port: 8106
@@ -140,20 +151,24 @@ benchmarks:
   # No vLLM support
   - backend: vibevoice-asr
     model: microsoft/VibeVoice-ASR-HF
-    dtype: bfloat16
+    dtype: [bfloat16, float32]
   - backend: nemo
     model: nvidia/nemotron-3.5-asr-streaming-0.6b
     language: fr
     chunk_ms: 1120
+    dtype: [float32, bfloat16]
   # NEMO_REF=main
   - backend: nemo
     model: nvidia/nemotron-labs-unified-asr-0.6b
     language: fr
-  # transformers: moondream's Photon runtime is proprietary
+    dtype: [float32, bfloat16]
+  # transformers: moondream's Photon runtime is proprietary (parakeet-ultra: speed and memory of
+  # nvidia/parakeet-tdt-0.6b-v3 with NeMo, rtf_from in its metadata)
   - backend: transformers-parakeet
     model:
     - moondream/parakeet-ultra
     - moondream/parakeet-redux
+    dtype: [float32, bfloat16]
   - backend: nemo
     model:
     - nvidia/canary-180m-flash
@@ -162,6 +177,7 @@ benchmarks:
     - nvidia/canary-1b-flash
     - nvidia/parakeet-tdt-0.6b-v3
     language: fr
+    dtype: [float32, bfloat16]
   - backend: nemo
     model:
     - nvidia/stt_fr_fastconformer_hybrid_large_pc
@@ -170,25 +186,28 @@ benchmarks:
     - linagora/linto_stt_fr_fastconformer_pc
     decoder:
     - rnnt
+    dtype: [float32, bfloat16]
   - backend: nemo
     model: linagora/linto_stt_fr_fastconformer_pc
     decoder:
     - ctc
+    dtype: [float32, bfloat16]
   # transformers-whisper: the `transformers` pipeline decodes an empty text
   - backend: transformers-whisper
     model: BuzzASR/french
     generate_kwargs:
       no_repeat_ngram_size: 3
       repetition_penalty: 1.2
+    precision: [float16, float32]
   - backend: faster-whisper
     model:
     - large-v3
     - large-v3-turbo
-    precision: float16
+    precision: [float16, float32, int8]
   # Converted first, see config.yaml
   - backend: faster-whisper
     model: TheStageAI/thewhisper-large-v3-turbo
-    precision: float16
+    precision: [float16, float32, int8]
   - backend: vllm
     model: openai/whisper-large-v3-turbo
     port: 8107
@@ -229,11 +248,15 @@ benchmarks:
   - backend: transformers-parakeet
     model: FluidVoice-Labs/fluid-speech-pro
     processor: FluidVoice-Labs/fluid-speech-pro
+    dtype: [float32, bfloat16]
   - backend: nemo
     model: qvac/TranscribePsy-250M-EU-sub
+    dtype: [float32, bfloat16]
   - backend: transformers-transcription-request
     model: hf-audio/omniasr-llm-7b-v2
     language: fr
-  # Run with transformers 5.24.1 (see config.yaml)
+    dtype: [bfloat16, float32]
+  # Run with transformers 5.24.1 (see config.yaml). bfloat16 only: it uses FlashAttention 2,
+  # which has no float32.
   - backend: granite-speech-nar
     model: ibm-granite/granite-speech-4.1-2b-nar

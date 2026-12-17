@@ -119,7 +119,8 @@ class Model():
     def get_full_folder_name(self):
         """Folder of the results: get_folder_name() plus the contextual biasing tag
         ("_cb-<list>[-<backend setting>...]" when a list is given to the model, nothing
-        otherwise)."""
+        otherwise) and the precision tag ("_<precision>", for the precisions after the first
+        one of a list, see make_configs)."""
         tag = contextual_biasing.folder_tag(self.config)
         if tag:
             tag += "".join(f"-{param}" for param in self.biasing_folder_params())
@@ -127,6 +128,9 @@ class Model():
             separator = self.biasing_separator()
             if separator != DEFAULT_BIASING_SEPARATOR:
                 tag += "-spaces" if separator == " " else "-sep" + re.sub(r"[^\w.]", "_", separator.strip() or "blank")
+        # Precision other than the first one of a list of precisions (see make_configs)
+        if self.config.get("precision_tag"):
+            tag += f"_{self.config['precision_tag']}"
         return self.get_folder_name() + tag
     
     def count_parameters(self):
