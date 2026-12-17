@@ -67,6 +67,7 @@
     "languages": [
       "35+"
     ],
+    "languages_note": "General figure of the model card, not specific to speech: the languages supported for audio input are not documented",
     "architecture": "Audio LLM",
     "task": "Multi",
     "streaming": false,

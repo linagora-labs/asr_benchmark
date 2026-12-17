@@ -79,7 +79,8 @@
             "vi",
             "yue",
             "ar",
-            "ur"
+            "ur",
+            "th"
         ],
         "architecture": "Audio LLM",
         "task": "Multi",
