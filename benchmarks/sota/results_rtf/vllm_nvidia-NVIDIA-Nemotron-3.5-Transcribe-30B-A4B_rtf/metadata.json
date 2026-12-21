@@ -128,5 +128,52 @@
     "task": "Multi",
     "streaming": false,
     "prompt_source": "model card's verbatim transcription prompt, with the language named (French)"
+  },
+  "dtype": "bfloat16",
+  "kv_cache_gb": 0.224,
+  "software": {
+    "python": "3.12.3",
+    "torch": "2.15.0a0+875d815502.nv26.10.72655024",
+    "vllm": "0.31.0+88641915.nv26.10.73893335",
+    "transformers": "5.17.0"
+  },
+  "memory": {
+    "source": "AudioBench speed and memory run of the same model (vLLM engine in one process, bfloat16, batch 1, max_model_len 4096, KV cache for one request, same engine options as extra_args), on an NVIDIA GB10, 2026-12-15: this server is started apart (launch: false), so the benchmark cannot measure it",
+    "peaks": {
+      "load": {
+        "gpu_gb": 67.43,
+        "ram_gb": 48.94,
+        "total_gb": 111.72
+      },
+      "run": {
+        "gpu_gb": 65.26,
+        "ram_gb": 4.93,
+        "total_gb": 70.19
+      }
+    },
+    "gpu_process_matching": "pid",
+    "devices": [
+      {
+        "name": "NVIDIA GB10",
+        "memory_gb": 119.7,
+        "memory": "unified"
+      }
+    ],
+    "machine_before": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.1,
+      "ram_used_gb": 4.6
+    },
+    "machine_after": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.0,
+      "ram_used_gb": 3.9
+    },
+    "valid": true,
+    "invalid_reasons": []
   }
 }
