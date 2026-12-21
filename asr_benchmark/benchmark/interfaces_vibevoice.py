@@ -50,7 +50,10 @@ class VibeVoiceASRModel(Model):
 
         torch_dtype = _DTYPES.get(self.config["dtype"], torch.bfloat16)
         device = self.config["device"]
-        device_map = "auto" if device == "cuda" else device
+        # "auto" only to shard over several GPUs: with one GPU, "auto" sizes it from the free memory
+        # CUDA reports, which leaves out the page cache with unified memory (GB10), and puts the rest
+        # of the model on the CPU (float32 runs 50 to 200 times slower)
+        device_map = ("auto" if torch.cuda.device_count() > 1 else "cuda") if device == "cuda" else device
         self.processor = AutoProcessor.from_pretrained(self.config["model"])
         self.model = VibeVoiceAsrForConditionalGeneration.from_pretrained(
             self.config["model"], torch_dtype=torch_dtype, device_map=device_map,

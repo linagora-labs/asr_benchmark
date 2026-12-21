@@ -287,10 +287,13 @@ class TransformersVoxtralRealtimeModel(Model):
         torch_dtype = dtype_map.get(self.config['dtype'], torch.float16)
 
         self.processor = AutoProcessor.from_pretrained(self.config['model'])
+        # "auto" only to shard over several GPUs: with one GPU, "auto" sizes it from the free memory
+        # CUDA reports, which leaves out the page cache with unified memory (GB10), and puts the rest
+        # of the model on the CPU (float32 runs 50 to 200 times slower)
         self.model = VoxtralRealtimeForConditionalGeneration.from_pretrained(
             self.config['model'],
             torch_dtype=torch_dtype,
-            device_map="auto",
+            device_map="auto" if torch.cuda.device_count() > 1 else "cuda",
         )
 
     def load_audio(self, audio, start=0.0, duration=None):
