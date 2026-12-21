@@ -536,7 +536,7 @@
     "audio_offset": 1121.905,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "voilà diffusion de l information donc il y a il y a qui s occupe des affiches avec la fnac moi je monsieur occupe de la diffusion sur facebook du village et sur les réseaux sociaux bernard voilà s occupe de la diffusion dans l écho du village et sur le panneau lumineux d information",
+    "text": "voilà diffusion de l information donc il y a il y a qui s occupe des affiches avec la fnac moi je m' occupe de la diffusion sur facebook du village et sur les réseaux sociaux bernard voilà s occupe de la diffusion dans l écho du village et sur le panneau lumineux d information",
     "prediction": "Diffusion de l'information : Célune s'occupe des affiches avec la Fnac, moi je m'occupe de la diffusion sur Facebook du village et sur les réseaux sociaux Bernard s'occuper de ladiffusion dans l'éco du village sur le panneau lumineux d'inforations"
   },
   "SUMM-RE_014c_EAPD_005_1146.4": {
@@ -636,7 +636,7 @@
     "audio_offset": 1006.115,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "oui oui oui bien sûr beh là on a tu sais un truc pizza là qui a une euh qui fait après euh qui sert des camions et tout ça et pareil il monsieur a dit qu il s en",
+    "text": "oui oui oui bien sûr beh là on a tu sais un truc pizza là qui a une euh qui fait après euh qui sert des camions et tout ça et pareil il m' a dit qu il s en",
     "prediction": "Oui oui bien sûr ben là on a tu sais un truc pizza là qui a une qui fait après qui sert des camions et tout ça et pareil il m'a dit que c'est un"
   },
   "SUMM-RE_014c_EAPD_046_810.9": {
@@ -696,7 +696,7 @@
     "audio_offset": 68.94,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "mais ça je monsieur en étais déjà occupé dès dès qu on en avait parlé la salle était libre pour cette date là vous avez dit il y en avait elle était libre même",
+    "text": "mais ça je m' en étais déjà occupé dès dès qu on en avait parlé la salle était libre pour cette date là vous avez dit il y en avait elle était libre même",
     "prediction": "Mais ça je me nétais déjà occupé dès quon en avait parlé la salle était libre pour cette date-là vous avez dit il y en avait elle était libre même"
   },
   "SUMM-RE_014c_EAPD_048_374.4": {
@@ -886,7 +886,7 @@
     "audio_offset": 749.172,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ah tu peux pas dire voilà tu peux pas monsieur en dire voilà faut pas delphine voilà delphine je vois qui tu de quoi",
+    "text": "ah tu peux pas dire voilà tu peux pas m' en dire voilà faut pas delphine voilà delphine je vois qui tu de quoi",
     "prediction": "Ah tu peux pas dire voilà tu peux ma dire voilà il faut pas Delphine voilà Deline j'ai un autre joueur qui tue de côté"
   },
   "SUMM-RE_019a_EARD_061_279.7": {
@@ -906,7 +906,7 @@
     "audio_offset": 1149.61,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ben après ça monsieur a sorti plein de pubs pour des bagues dior des sacs chanel des trucs comme ça",
+    "text": "ben après ça m' a sorti plein de pubs pour des bagues dior des sacs chanel des trucs comme ça",
     "prediction": "Et ben après ça m'a sorti plein de pugs pour des backjores, des sacs chanel, des trucs comme ça."
   },
   "SUMM-RE_019c_EAPD_059_609.7": {
@@ -1946,7 +1946,7 @@
     "audio_offset": 1056.765,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "euh du coup juste journaliste qu' est-ce que vous monsieur avez dit en janvier euh janvier deux mille vingt trois du coup",
+    "text": "euh du coup juste journaliste qu' est-ce que vous m' avez dit en janvier euh janvier deux mille vingt trois du coup",
     "prediction": "Du coup juste journaliste critique de médias en janvier deux mille vingt-trois du coup"
   },
   "SUMM-RE_046c_EBPH_118_1139.6": {
@@ -1956,7 +1956,7 @@
     "audio_offset": 1139.59,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ben en vrai il y a deux tâches pas remplies mais le truc monsieur a l air plutôt euh plutôt plutôt solide euh",
+    "text": "ben en vrai il y a deux tâches pas remplies mais le truc m' a l air plutôt euh plutôt plutôt solide euh",
     "prediction": "En vrai il a deux taches pas remplies mais le truc m'a laire plutôt solide"
   },
   "SUMM-RE_046c_EBPH_118_382.5": {
@@ -2606,7 +2606,7 @@
     "audio_offset": 218.315,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ben je monsieur occupe aussi euh enfin je monsieur occupe de les faire et euh je dirais les imprimer euh",
+    "text": "ben je m' occupe aussi euh enfin je m' occupe de les faire et euh je dirais les imprimer euh",
     "prediction": "Je m'occupe aussi enfin je m'occupe de les faire et je dirais les imprimer"
   },
   "SUMM-RE_050c_EEPH_123_226.1": {
@@ -3556,7 +3556,7 @@
     "audio_offset": 20.309,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "mais qu est ce qu on va y proposer à ce film alors je vais demander à chacun de monsieur apporter ses idées son genre préféré et qu est ce qu il y verrait on va commencer par euh flora",
+    "text": "mais qu est ce qu on va y proposer à ce film alors je vais demander à chacun de m' apporter ses idées son genre préféré et qu est ce qu il y verrait on va commencer par euh flora",
     "prediction": "Mais qu'est-ce qu'on va y proposer à ce film ? Alors je vais demander à chacun de m'apporter ses idées son genre préféré et qu'estes-quil livrait ? On va commencer par Flora"
   },
   "SUMM-RE_070a_EBRL_160_747.4": {
@@ -4126,7 +4126,7 @@
     "audio_offset": 721.74,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "mais euh pour ce qui est du coup de la publicité qui c' est qui s occupe de créer la page instagram parce que moi je veux bien monsieur occuper",
+    "text": "mais euh pour ce qui est du coup de la publicité qui c' est qui s occupe de créer la page instagram parce que moi je veux bien m' occuper",
     "prediction": "Mais pour ce qui est du coup de la publicité qui sait qui s'occupe de créer la page Instagram parce que moi je veux bien m'occuper"
   },
   "SUMM-RE_074c_EAPH_173_806.2": {
@@ -4256,7 +4256,7 @@
     "audio_offset": 953.012,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "euh c' est moi qui monsieur en occupe euh je vais dire bon prochaine réunion de famille c' est quand",
+    "text": "euh c' est moi qui m' en occupe euh je vais dire bon prochaine réunion de famille c' est quand",
     "prediction": "Eu je suis moi qui mon occupe je vais dire Bon prochaine réunion de famille c'est quand"
   },
   "SUMM-RE_077c_EBPH_182_234.3": {
@@ -4926,7 +4926,7 @@
     "audio_offset": 929.0,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ça marche pas j ai fait une enquête là-dessus à interpeller des gens les gens sur deux cent interrogés y en a dix qui monsieur ont dit oui pour euh",
+    "text": "ça marche pas j ai fait une enquête là-dessus à interpeller des gens les gens sur deux cent interrogés y en a dix qui m' ont dit oui pour euh",
     "prediction": "ça marche pas jai fait une enquête à interpeler des gens sur 200 interrogés il y en a 10 qui ont dit oui"
   },
   "SUMM-RE_007a_ECRH_022_935.9": {
@@ -5006,7 +5006,7 @@
     "audio_offset": 232.115,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "moi je l ai su parce que euh j avais besoin d un document et j ai vu qu il y était et euh j ai appelé et on monsieur a dit que je pouvais pas l emprunter",
+    "text": "moi je l ai su parce que euh j avais besoin d un document et j ai vu qu il y était et euh j ai appelé et on m' a dit que je pouvais pas l emprunter",
     "prediction": "Moi je l'ai su parce que j'avais besoin d'un document et j'ai vu qu'il y était et jai appelé et on m'a dit que je pouvais pas le emprunter"
   },
   "SUMM-RE_007a_ECRH_023_348.2": {
@@ -5156,7 +5156,7 @@
     "audio_offset": 1540.635,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ouais c' était un peu stupide en gros il monsieur' a dit d' aller dans un tabac machin et c' est un en gros euh donner de l' argent et puis il me il monsieur' a donné une carte il monsieur' a envoyé le code enfin enfin et moi je voulais vraiment le chat tu vois et du coup j' étais endoctrinée enfin de fou quoi",
+    "text": "ouais c' était un peu stupide en gros il m' a dit d' aller dans un tabac machin et c' est un en gros euh donner de l' argent et puis il me il m' a donné une carte il m' a envoyé le code enfin enfin et moi je voulais vraiment le chat tu vois et du coup j' étais endoctrinée enfin de fou quoi",
     "prediction": "C'était un peu stupide en gros il m'a dit d'aller dans un tabas machin et ça en gros donner l'argent et puis me donner une carte et ils m'envaient le code enfin bref et moi je voulais vraiment le chat tu vois du coup j'étais endoctrinée de fou quoi"
   },
   "SUMM-RE_008a_EARH_025_465.6": {
@@ -5236,7 +5236,7 @@
     "audio_offset": 814.48,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "donc c' est un site médical par exemple si moi en tant qu' utilisatrice je mets sur le site que j' en sais rien moi je suis malade j' ai eu la grippe etcetera le site d' octissimo sans mon accord il peut revendre il va le faire revendre ces informations à des entreprises qui vont du coup après à monsieur' envoyer de la pub pour des médicaments contre la grippe ou qui qui vont euh enfin j' en sais rien bon la grippe c' est un peu on s' en fiche un peu mais tu vois ou des maladies plus graves euh hop vers de la publicité ciblée des offres des trucs comme ça",
+    "text": "donc c' est un site médical par exemple si moi en tant qu' utilisatrice je mets sur le site que j' en sais rien moi je suis malade j' ai eu la grippe etcetera le site d' octissimo sans mon accord il peut revendre il va le faire revendre ces informations à des entreprises qui vont du coup après à m' envoyer de la pub pour des médicaments contre la grippe ou qui qui vont euh enfin j' en sais rien bon la grippe c' est un peu on s' en fiche un peu mais tu vois ou des maladies plus graves euh hop vers de la publicité ciblée des offres des trucs comme ça",
     "prediction": "Donc ça c'est un site médical. Bah par exemple si moi en tant qu'utilisatrice je mets sur le site que j'en sais rien, moi je suis malade, j'ai eu la grippe etc. Bah le site d'Octissimo sans mon accord il peut revendre, il va le fairere,revendre ces informations à des entreprises qui vont du coup après bah m'envoyer de la pub pour des médicaments contre la grippe ou qui vont... Enfin j' sais rien bon la gripe on s'en fiche un peu mais tu vois au bout des maladies plus graves hop vers de la publicitéiblée, des offres, des trucs comme ça"
   },
   "SUMM-RE_008a_EARH_027_1090.7": {
@@ -6046,7 +6046,7 @@
     "audio_offset": 400.725,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "parce que moi j allais dire moi je veux bien si vous voulez monsieur occuper de tout ce qui après pour le buffet euh c' est-à-dire voir avec le budget qui nous reste pour commander les boissons euh aller même les récupérer euh voir autour de moi s' il y en il y en a dans les invités même qui veulent faire des gâteaux commander des plaques de pizza faire des choses comme ça euh",
+    "text": "parce que moi j allais dire moi je veux bien si vous voulez m' occuper de tout ce qui après pour le buffet euh c' est-à-dire voir avec le budget qui nous reste pour commander les boissons euh aller même les récupérer euh voir autour de moi s' il y en il y en a dans les invités même qui veulent faire des gâteaux commander des plaques de pizza faire des choses comme ça euh",
     "prediction": "Parce que moi j'allais dire, moi je veux bien si vous voulez m'occuper de tout ce qui est prêt pour le buffet. C'est-à-dire voir avec le budget qu'il nous reste pour commander les boissons.fr, aller même les récupérer. Voir autour de moi s'il y en a dans les invités et même qui veulent faire des gâteaux, demander des plaques de pizza, faire des choses comme ça."
   },
   "SUMM-RE_014c_EAPD_046_776.3": {
@@ -6136,7 +6136,7 @@
     "audio_offset": 521.325,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "mais euh outre que je monsieur en occupe moi-même je vous en donnerai afin que vous les distribuiez autour de vous on peut faire des flyers en plus",
+    "text": "mais euh outre que je m' en occupe moi-même je vous en donnerai afin que vous les distribuiez autour de vous on peut faire des flyers en plus",
     "prediction": "Mais outre que je m'en occupe moi-même, je vous en donnerai afin que vous les distribuiez autour de vous. On peut faire des flyers en plus"
   },
   "SUMM-RE_014c_EAPD_047_604.6": {
@@ -6196,7 +6196,7 @@
     "audio_offset": 1204.355,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "beh il a dit qu il venait et je crois que tu monsieur as dit qu il il va va avec son étudiant il venait en voiture voilà on lui remboursera ses frais kilométriques sur base de voilà",
+    "text": "beh il a dit qu il venait et je crois que tu m' as dit qu il il va va avec son étudiant il venait en voiture voilà on lui remboursera ses frais kilométriques sur base de voilà",
     "prediction": "Il a dit qu'il venait avec son étudiant il venait en voiture voilà on lui remboursa ses frais kilométriques sur base de voilà"
   },
   "SUMM-RE_014c_EAPD_048_122.1": {
@@ -6226,7 +6226,7 @@
     "audio_offset": 169.155,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "voilà je monsieur occuperai de de la salle de de l ouverture d avoir les clés de r de vérifier la sono de de vérifier que le matériel fonctionne de mettre les chaises en place les tables bon c' est c' est une heure avant euh ou deux heures avant on dira dans l après-midi quoi",
+    "text": "voilà je m' occuperai de de la salle de de l ouverture d avoir les clés de r de vérifier la sono de de vérifier que le matériel fonctionne de mettre les chaises en place les tables bon c' est c' est une heure avant euh ou deux heures avant on dira dans l après-midi quoi",
     "prediction": "« Voilà, je m'occuperai de la salle, de l'ouverture, d'avoir les clés, de vérifier la sono, de éviter que le matériel fonctionne, mettre les chaises en place, les tables. Bon c'est une heure avant ou deux heures avant on me dira dans l'après-midi quoi »"
   },
   "SUMM-RE_014c_EAPD_048_317.1": {
@@ -6316,7 +6316,7 @@
     "audio_offset": 89.49,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "oui c' est moi qui monsieur en occuperai avec la je suis en relation avec la mairie là on connaît c' est sympa",
+    "text": "oui c' est moi qui m' en occuperai avec la je suis en relation avec la mairie là on connaît c' est sympa",
     "prediction": "Oui c'est moi qui m'en occuperai avec la suis en relation avec la mairie là on connaît c' sympa"
   },
   "SUMM-RE_016c_EBPZ_052_123.0": {
@@ -6666,7 +6666,7 @@
     "audio_offset": 225.21,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "euh comment ça marche et tout mais ça monsieur a pas ça a pas matché entre euh entre ces ouais entre nous ça va pas matcher donc moi j ai arrêté euh",
+    "text": "euh comment ça marche et tout mais ça m' a pas ça a pas matché entre euh entre ces ouais entre nous ça va pas matcher donc moi j ai arrêté euh",
     "prediction": "Comment ça marche et tout mais ça n'a pas matché entre nous ça a pas matche donc moi jai arrétee"
   },
   "SUMM-RE_019a_EARD_061_250.2": {
@@ -6846,7 +6846,7 @@
     "audio_offset": 954.435,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "j ai commandé quelque chose non après ils monsieur ont remboursé j ai commandé quelque chose en fait quand tu commandes sur amazon automatiquement ça te fait comme si tu t abonnais à amazon prime",
+    "text": "j ai commandé quelque chose non après ils m' ont remboursé j ai commandé quelque chose en fait quand tu commandes sur amazon automatiquement ça te fait comme si tu t abonnais à amazon prime",
     "prediction": "Jai commandé quelque chose, non après ils mont rembourser, jai commande quelque chose.En fait quand tu commandes sur Amazonaut,automatiquement ça te fais comme si tu t'abonais à Amazon Prime"
   },
   "SUMM-RE_019c_EAPD_059_1099.9": {
@@ -7246,7 +7246,7 @@
     "audio_offset": 718.293,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "contacter les prestataires du coup moi je vais monsieur occuper de tout ce qui est réserver matériel si ça vous va",
+    "text": "contacter les prestataires du coup moi je vais m' occuper de tout ce qui est réserver matériel si ça vous va",
     "prediction": "Contacter Prestataire Du coup moi je vais m'occuper de tout ce qui est réserve et matériel si ça vous va"
   },
   "SUMM-RE_024c_EBPH_069_751.6": {
@@ -7406,7 +7406,7 @@
     "audio_offset": 969.608,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "il y a un autre film ou ça monsieur a fait penser je suis pas sûre hein fait pensé à aretha franklin il y a le côté enfin il y a le côté historique du coup parce qu on voit la vie de cette femme",
+    "text": "il y a un autre film ou ça m' a fait penser je suis pas sûre hein fait pensé à aretha franklin il y a le côté enfin il y a le côté historique du coup parce qu on voit la vie de cette femme",
     "prediction": "Il y a un autre film qui ça m'a fait penser, je suis pas sûr hein. J'ai pensé à Arreta Francklin. Il y le côté enfin il y a le côté historique du coup parce qu'on voit la vie de cette femme"
   },
   "SUMM-RE_025b_EBDH_072_1047.7": {
@@ -7436,7 +7436,7 @@
     "audio_offset": 1192.06,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ah c' est ah lui il monsieur a fait pleurer mais oh là là oh là là là là ah il est horrible",
+    "text": "ah c' est ah lui il m' a fait pleurer mais oh là là oh là là là là ah il est horrible",
     "prediction": "Ah lui il m'a fait pleurir mais olala il est horrible"
   },
   "SUMM-RE_025b_EBDH_072_1224.3": {
@@ -7586,7 +7586,7 @@
     "audio_offset": 748.405,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "oui c' est voilà te tu monsieur as devancé c' est exactement ce que j alais dire on peut mettre des épisodes de séries alors euh historique romance moi je pensais à outlander moi je trouve que euh",
+    "text": "oui c' est voilà te tu m' as devancé c' est exactement ce que j alais dire on peut mettre des épisodes de séries alors euh historique romance moi je pensais à outlander moi je trouve que euh",
     "prediction": "Oui, voilà, tu m'as devancé. C'est exactement ce que j'ai à te dire. On peut mettre des épisodes de série. Alors, historique romance, je pensais à Hotlander. Moi je trouve que"
   },
   "SUMM-RE_025b_EBDH_072_764.2": {
@@ -9226,7 +9226,7 @@
     "audio_offset": 110.375,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "et par rapport à l infrastructure euh je monsieur' y connais un peu par rapport à la mairie donc euh je monsieur en occupe de réserver euh un terrain déjà j aimerais prendre la rotonde",
+    "text": "et par rapport à l infrastructure euh je m' y connais un peu par rapport à la mairie donc euh je m' en occupe de réserver euh un terrain déjà j aimerais prendre la rotonde",
     "prediction": "Et par rapport à l'infrastructure je me connais un peu par rapport a la mairie donc je men occupe deerver un terrain.Djà j'aimerai prendre la rotonde"
   },
   "SUMM-RE_047c_EDPH_103_1136.8": {
@@ -9376,7 +9376,7 @@
     "audio_offset": 346.855,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "et une fois que je les finis je te l envoie et toi tu monsieur occupe de la mettre en place ça te dis ok",
+    "text": "et une fois que je les finis je te l envoie et toi tu m' occupe de la mettre en place ça te dis ok",
     "prediction": "Et une fois que j'ai les finises je te l'envois et toi t'en occupes de la mettre en place ça ta dit"
   },
   "SUMM-RE_047c_EDPH_103_36.9": {
@@ -10406,7 +10406,7 @@
     "audio_offset": 726.442,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ah ok l y b r o lybro non mais comme elle monsieur a dit lille donc euh",
+    "text": "ah ok l y b r o lybro non mais comme elle m' a dit lille donc euh",
     "prediction": "Ah ok L Y B R O Libro Non mais comme elle m'a dit l il"
   },
   "SUMM-RE_053b_EDDH_125_751.6": {
@@ -10516,7 +10516,7 @@
     "audio_offset": 1014.47,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "oui je sais j ai un accent français but i monsieur american and therefore i really like you know watching american sports speaking american with my friends blablabla bref donc j ai créé ce groupe sur whatsapp",
+    "text": "oui je sais j ai un accent français but i m' american and therefore i really like you know watching american sports speaking american with my friends blablabla bref donc j ai créé ce groupe sur whatsapp",
     "prediction": "Oui je sais j'ai un accent français Bref donc jai crée ce groupe sur WhatsApp"
   },
   "SUMM-RE_054a_EARH_128_1129.3": {
@@ -11316,7 +11316,7 @@
     "audio_offset": 27.338,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "précédemment euh donc notre autre modératrice monsieur a dit que vous aviez choisi trois thèmes",
+    "text": "précédemment euh donc notre autre modératrice m' a dit que vous aviez choisi trois thèmes",
     "prediction": "Précédemment notre autre modératrice m'a dit que vous aviez sois trois thèmes"
   },
   "SUMM-RE_059b_EBDH_140_32.9": {
@@ -11766,7 +11766,7 @@
     "audio_offset": 97.5,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "il y a un artiste qui monsieur est venu en tête par exemple mika parce qu il a fait euh il a une carrière qui est assez longue et il a fait beaucoup de morceaux qui ont beaucoup marché",
+    "text": "il y a un artiste qui m' est venu en tête par exemple mika parce qu il a fait euh il a une carrière qui est assez longue et il a fait beaucoup de morceaux qui ont beaucoup marché",
     "prediction": "Il y a un artiste qui m'est venue en tête par exemple Mika parce qu'il a une carrière qui est assez longue et il a fait beaucoup de morceaux qui ont beaucoup marché"
   },
   "SUMM-RE_070a_EBRL_160_446.3": {
@@ -12396,7 +12396,7 @@
     "audio_offset": 573.22,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ben vous monsieur avez demandé mon avis mais j ai pas eu j ai vu le vôtre euh par rapport au au sujet",
+    "text": "ben vous m' avez demandé mon avis mais j ai pas eu j ai vu le vôtre euh par rapport au au sujet",
     "prediction": "Vous m'avez demandé mon avis mais jai pas eu le votre par rapport au sujet"
   },
   "SUMM-RE_072b_EEDH_167_734.1": {
@@ -12456,7 +12456,7 @@
     "audio_offset": 221.36,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "toute la réserve du coup euh de monsieur de tables euh et de création de pancartes si possible on peut faire partager euh pa on peut faire euh même euh",
+    "text": "toute la réserve du coup euh de m' de tables euh et de création de pancartes si possible on peut faire partager euh pa on peut faire euh même euh",
     "prediction": "Toute la réserve de tables et de création de pancarte si possible on peut faire partager"
   },
   "SUMM-RE_072c_EEPH_122_237.9": {
@@ -12896,7 +12896,7 @@
     "audio_offset": 731.655,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ça c' est pas un souci ça je peux monsieur en occuper justement parce que c' est je me suis occupée de",
+    "text": "ça c' est pas un souci ça je peux m' en occuper justement parce que c' est je me suis occupée de",
     "prediction": "ça c'est pas un souci ça je peux m'occuper justement parce que même je me suis occupée de"
   },
   "SUMM-RE_074c_EAPH_172_865.5": {
@@ -13716,7 +13716,7 @@
     "audio_offset": 94.51,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "j ai ton idée elle est incroyable parce que ça monsieur a donné plein d' autres idées en fait genre je sais pas c' est pas forcément des ateliers mais euh je sais pas tu prends un groupe tu dis pas ouvrez votre téléphone et regardez votre temps d écran regardez les applications que vous utilisez le plus",
+    "text": "j ai ton idée elle est incroyable parce que ça m' a donné plein d' autres idées en fait genre je sais pas c' est pas forcément des ateliers mais euh je sais pas tu prends un groupe tu dis pas ouvrez votre téléphone et regardez votre temps d écran regardez les applications que vous utilisez le plus",
     "prediction": "Ton idée elle est incroyable parce que ça m'a donné plein d'autres idées en fait de genre je sais pas c'est pas forcément des ateliers mais je sais tu prends un groupe tu tes pas à ouvrir votre téléphone et regarder ton écran regarder les applications que vous utilisez le plus"
   },
   "SUMM-RE_088b_EADH_174_989.5": {
@@ -13976,7 +13976,7 @@
     "audio_offset": 203.5,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "ça je peux monsieur en charger euh amorcer on va dire euh les premières communications avec la salle et et voir un petit peu de quelle manière ils travaillent ça nous donnera pas mal d indications",
+    "text": "ça je peux m' en charger euh amorcer on va dire euh les premières communications avec la salle et et voir un petit peu de quelle manière ils travaillent ça nous donnera pas mal d indications",
     "prediction": "Ça je peux m'en charger, amorcer on va dire les premières communications avec la salle et voir un petit peu de quelle manière ils travaillent. Ça nous donnera pas mal d'indications"
   },
   "SUMM-RE_093c_EBPZ_205_36.2": {
@@ -14426,7 +14426,7 @@
     "audio_offset": 849.952,
     "dataset": "SUMM-RE",
     "full_dataset": "SUMM-RE",
-    "text": "non mais c' est juste comment tu fais genre il y a beaucoup de discussion c' est qu est ce qu on met monsieur et monsieur s monsieur et monsieur s j aime bien bon bon on met",
+    "text": "non mais c' est juste comment tu fais genre il y a beaucoup de discussion c' est qu est ce qu on met m' et m' s m' et m' s j aime bien bon bon on met",
     "prediction": "Non mais t'es juste comment tu fais genre y a beaucoup de discussion c'est qu'est ce qu'on met me ne me j'aime bien bon"
   },
   "SUMM-RE_102c_EBPH_021_957.5": {
