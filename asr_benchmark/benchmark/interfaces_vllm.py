@@ -113,16 +113,35 @@ class VllmTranscriptionModel(Model):
 
     def _launch_server(self) -> None:
         self.kv_cache_gb = None
+        # Memory measurement: maximum length MEMORY_MAX_MODEL_LEN unless the model's is shorter,
+        # and one sequence at a time when the KV cache of one request leaves too few Mamba
+        # cache blocks for the default number of sequences (hybrid Mamba models)
+        self._max_model_len_cap = True
+        self._one_sequence = False
         if self.config.get("measure_memory") and self.config.get("compute_rtf"):
             self._start_server(PROBE_KV_CACHE_GB)
             self._terminate_server()
-            needed = _KV_NEEDED_RE.findall(Path(self.config["log_file"]).read_text(errors="replace"))
+            log = Path(self.config["log_file"]).read_text(errors="replace")
+            if "is greater than the derived max_model_len" in log:
+                logger.info("The maximum length of the model is shorter than the cap: starting again without the cap")
+                self._max_model_len_cap = False
+                self._start_server(PROBE_KV_CACHE_GB)
+                self._terminate_server()
+                log = Path(self.config["log_file"]).read_text(errors="replace")
+            needed = _KV_NEEDED_RE.findall(log)
             if not needed:
                 raise RuntimeError(f"vLLM did not report the KV cache size it needs; see {self.config['log_file']}")
             # A margin for the rounding of the reported size
             self.kv_cache_gb = float(needed[-1]) * 1.02 + 0.02
             logger.info(f"vLLM needs {needed[-1]} GiB of KV cache for one request: starting again with {self.kv_cache_gb:.2f} GiB")
-        self._start_server(self.kv_cache_gb, probe=False)
+        try:
+            self._start_server(self.kv_cache_gb, probe=False)
+        except RuntimeError:
+            if self.kv_cache_gb is None or "exceeds available Mamba cache blocks" not in Path(self.config["log_file"]).read_text(errors="replace"):
+                raise
+            logger.info("Too few Mamba cache blocks for the default number of sequences: starting again with one sequence")
+            self._one_sequence = True
+            self._start_server(self.kv_cache_gb, probe=False)
         log = Path(self.config["log_file"]).read_text(errors="replace")
         version, dtype, max_len = _VERSION_RE.findall(log), _DTYPE_RE.findall(log), _MAX_LEN_RE.findall(log)
         self.server_versions = {"vllm": version[0]} if version else {}
@@ -143,8 +162,10 @@ class VllmTranscriptionModel(Model):
         cmd += list(self.config["extra_args"])
         if kv_cache_gb is not None:
             cmd += ["--kv-cache-memory-bytes", str(int(kv_cache_gb * GIB))]
-            if not any(str(a).startswith("--max-model-len") for a in self.config["extra_args"]):
+            if self._max_model_len_cap and not any(str(a).startswith("--max-model-len") for a in self.config["extra_args"]):
                 cmd += ["--max-model-len", str(MEMORY_MAX_MODEL_LEN)]
+            if self._one_sequence:
+                cmd += ["--max-num-seqs", "1"]
 
         self._log = open(self.config["log_file"], "w")
         self._log.write(" ".join(str(c) for c in cmd) + "\n")
@@ -473,6 +494,8 @@ class VllmTranscriptionModel(Model):
             metadata["dtype"] = self.server_dtype
         if getattr(self, "server_max_model_len", None):
             metadata["max_model_len"] = self.server_max_model_len
+        if getattr(self, "_one_sequence", False):
+            metadata["max_num_seqs"] = 1
         return metadata
 
     def biasing_folder_params(self):

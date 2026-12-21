@@ -39,9 +39,10 @@ def check_if_benched(output_folder, input_file, config, debug):
     # Memory measured with the speed (measure_memory): a run without its memory measurement
     # (older runs, or interrupted ones) is done again in full, so that its RTFx and its memory
     # come from the same run.
-    remeasure = measures_memory(config) and memory_of_run(output_path) is None
+    memory = memory_of_run(output_path)
+    remeasure = measures_memory(config) and (memory is None or not memory.get("valid"))
     if remeasure:
-        logger.info(f"No memory measurement in {output_path}: all its segments are transcribed again")
+        logger.info(f"No valid memory measurement in {output_path}: all its segments are transcribed again")
 
     predictions_dir = output_path / "predictions"
     for dataset_file in predictions_dir.iterdir():
@@ -132,8 +133,8 @@ class MemoryMeasure:
         if matching is None:  # no GPU process seen: the GPU memory is unknown
             for peak in peaks.values():
                 peak["gpu_gb"] = peak["total_gb"] = None
-        # Our own processes are left out (a model of this process stays loaded after cleanup()).
-        # A server stopped by cleanup() can take a few seconds to release the GPU.
+        # Our own processes are left out, GPU memory and RAM (a model of this process stays loaded
+        # after cleanup()). A server stopped by cleanup() can take a few seconds to release the GPU.
         import psutil
         own = psutil.Process()
         own_pids = [own.pid] + [p.pid for p in own.children(recursive=True)]
@@ -599,7 +600,14 @@ def launch_benchmark(
     for config in progress_bar:
         # Read by get_model
         config['compute_rtf'] = config.get('compute_rtf', compute_rtf)
-        model = get_model(config)
+        try:
+            model = get_model(config)
+        except Exception as e:  # e.g. a backend that needs other package versions
+            if not skip_errors:
+                raise
+            logger.error(f"while creating the model of {config.get('backend')} {config.get('model')}: {e}")
+            logger.error("Skipping to next configuration")
+            continue
         config['input_manifest'] = config.get('input_manifest', input_manifest)
         config['save_predictions'] = config.get('save_predictions', save_predictions)
         config['save_alignments'] = config.get('save_alignments', save_alignments)

@@ -103,7 +103,8 @@ def _gpu_utilization(nvml):
 
 def machine_activity(seconds=5.0, exclude_pids=()):
     """Snapshot of what other jobs use, over *seconds*: GPU processes and their memory, GPU
-    utilization, CPU utilization and used RAM (all of it, ours included unless excluded)."""
+    utilization, CPU utilization and used RAM. The processes of *exclude_pids* are left out,
+    their RAM included (and their GPU memory, part of the RAM with unified memory)."""
     nvml = _nvml()
     exclude = set(exclude_pids)
     gpu_util = []
@@ -118,15 +119,28 @@ def machine_activity(seconds=5.0, exclude_pids=()):
             break
         time.sleep(0.5)
     cpu = psutil.cpu_percent(interval=None)
-    procs = {pid: mem for pid, mem in (gpu_processes(nvml) if nvml else {}).items() if pid not in exclude}
+    all_procs = gpu_processes(nvml) if nvml else {}
+    procs = {pid: mem for pid, mem in all_procs.items() if pid not in exclude}
     vm = psutil.virtual_memory()
+    excluded_ram = 0
+    if exclude:
+        excluded = []
+        for pid in exclude:
+            try:
+                excluded.append(psutil.Process(pid))
+            except psutil.NoSuchProcess:
+                pass
+        excluded_ram = _ram_bytes(excluded)
+        if nvml is not None and any(d["memory"] == "unified" for d in device_info(nvml)):
+            excluded_ram += sum(mem or 0 for pid, mem in all_procs.items() if pid in exclude)
     return {
         "gpu_processes": {str(pid): None if mem is None else round(mem / GIB, 2) for pid, mem in procs.items()},
         # Unknown memory (not reported): counted as busy as soon as there is a GPU process
         "gpu_memory_gb": round(sum(m if m is not None else float("inf") for m in procs.values()) / GIB, 2),
         "gpu_utilization": round(sum(gpu_util) / len(gpu_util), 1) if gpu_util else None,
         "cpu_utilization": cpu,
-        "ram_used_gb": round((vm.total - vm.available) / GIB, 1),
+        "ram_used_gb": round((vm.total - vm.available - excluded_ram) / GIB, 1),
+        "excluded_ram_gb": round(excluded_ram / GIB, 1),
     }
 
 
