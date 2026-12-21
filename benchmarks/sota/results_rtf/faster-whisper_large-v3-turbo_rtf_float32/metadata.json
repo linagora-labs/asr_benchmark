@@ -1,0 +1,88 @@
+{
+  "startup_timeout": 7200,
+  "measure_memory": true,
+  "wait_idle": true,
+  "backend": "faster-whisper",
+  "model": "large-v3-turbo",
+  "precision": "float32",
+  "precision_tag": "float32",
+  "compute_rtf": true,
+  "vad": "false",
+  "device": "cuda",
+  "accurate": false,
+  "previous_text": false,
+  "batch_size": 1,
+  "input_manifest": "benchmarks/sota/manifest_rtf.jsonl",
+  "save_predictions": false,
+  "save_alignments": false,
+  "compute_latency": false,
+  "plot_monitoring": true,
+  "input_audios_paths": "",
+  "device_name": "NVIDIA GB10",
+  "word_timestamps": true,
+  "memory": {
+    "peaks": {
+      "load": {
+        "gpu_gb": 4.23,
+        "ram_gb": 3.65,
+        "total_gb": 5.19
+      },
+      "run": {
+        "gpu_gb": 4.24,
+        "ram_gb": 1.3,
+        "total_gb": 5.54
+      }
+    },
+    "gpu_process_matching": "pid",
+    "devices": [
+      {
+        "name": "NVIDIA GB10",
+        "memory_gb": 119.7,
+        "memory": "unified"
+      }
+    ],
+    "machine_before": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.1,
+      "ram_used_gb": 5.2
+    },
+    "machine_after": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.1,
+      "ram_used_gb": 9.2,
+      "own_ram_gb": 1.3
+    },
+    "valid": true,
+    "invalid_reasons": []
+  },
+  "software": {
+    "faster_whisper": "1.1.0",
+    "ctranslate2": "4.8.1"
+  },
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 5.03,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 5.64,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 7.07,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 4.84,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
+}

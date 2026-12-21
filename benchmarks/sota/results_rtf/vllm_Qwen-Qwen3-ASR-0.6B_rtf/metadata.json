@@ -1,5 +1,7 @@
 {
   "startup_timeout": 7200,
+  "measure_memory": true,
+  "wait_idle": true,
   "backend": "vllm",
   "model": "Qwen/Qwen3-ASR-0.6B",
   "port": 8119,
@@ -8,26 +10,6 @@
     "env",
     "-u",
     "PYTHONPATH",
-    "-u",
-    "LD_LIBRARY_PATH",
-    "-u",
-    "LIBRARY_PATH",
-    "-u",
-    "VLLM_USE_STANDALONE_COMPILE",
-    "-u",
-    "TORCH_CUDA_ARCH_LIST",
-    "-u",
-    "TRITON_CUPTI_PATH",
-    "-u",
-    "TRITON_CUDACRT_PATH",
-    "-u",
-    "TRITON_CUOBJDUMP_PATH",
-    "-u",
-    "TRITON_NVDISASM_PATH",
-    "-u",
-    "TRITON_PTXAS_PATH",
-    "-u",
-    "TRITON_CUDART_PATH",
     "~/.venvs/vllm/bin/vllm",
     "serve"
   ],
@@ -56,5 +38,70 @@
   "input_audios_paths": "",
   "device_name": "NVIDIA GB10",
   "word_timestamps": false,
-  "model_info": {}
+  "kv_cache_gb": 0.469,
+  "dtype": "bfloat16",
+  "max_model_len": 4096,
+  "memory": {
+    "peaks": {
+      "load": {
+        "gpu_gb": 3.86,
+        "ram_gb": 4.38,
+        "total_gb": 8.0
+      },
+      "run": {
+        "gpu_gb": 3.84,
+        "ram_gb": 4.26,
+        "total_gb": 8.1
+      }
+    },
+    "gpu_process_matching": "pid",
+    "devices": [
+      {
+        "name": "NVIDIA GB10",
+        "memory_gb": 119.7,
+        "memory": "unified"
+      }
+    ],
+    "machine_before": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.2,
+      "ram_used_gb": 4.5
+    },
+    "machine_after": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.2,
+      "ram_used_gb": 4.5
+    },
+    "valid": true,
+    "invalid_reasons": []
+  },
+  "software": {
+    "vllm": "0.28.1rc1.dev1+gfd57c4b7a"
+  },
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 3.77,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 4.77,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 5.74,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 3.9,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
 }

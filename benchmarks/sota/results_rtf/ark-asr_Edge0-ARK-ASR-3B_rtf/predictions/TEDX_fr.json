@@ -7,8 +7,8 @@
     "dataset": "TEDX_fr",
     "full_dataset": "TEDX_fr",
     "text": "En fait, c'est la vie marine qui fait que cet océan est un principal régulateur du climat, le principal puits de carbone, et aussi, le principal producteur d'oxygène.",
-    "prediction_duration": 1.24299,
-    "rtf": 0.06141,
+    "prediction_duration": 1.40585,
+    "rtf": 0.06946,
     "prediction": "in fact it's the marine life that makes this ocean a principal regulator of the climate the principal carbon sink and also the principal producer of oxygen."
   },
   "TEDX_fr_UOY-nGZNNDM_131.7": {
@@ -19,9 +19,9 @@
     "dataset": "TEDX_fr",
     "full_dataset": "TEDX_fr",
     "text": "On y trouve un Grec de la Rue de la Roquette qui aligne à peine trois mots de grec ; un pur tsigane de Serbie, un Bulgare, des Français oui, des Français comme moi, mais en grattant un peu, jamais vraiment français une Espagnole mais qui se revendique Catalane s'il vous plaît, de Barcelone.",
-    "prediction_duration": 2.97088,
-    "rtf": 0.11475,
-    "prediction": "on y trouve un grec de la rue de la rockette qui aligne à peine trois mots de grec un pur dzigan de serbie un bulgar des français ah oui des français comme moi mais jamais en grattant un peu jamais vraiment français une espagnole mais qui se revendique catalan s'il vous plaît de barcelone"
+    "prediction_duration": 2.97042,
+    "rtf": 0.11473,
+    "prediction": "on y trouve un grec de la rue de la rockette qui aligne à peine trois mots de grec un pur dzigan de serbie un bulgar des français ah oui des français comme moi mais jamais en gratant un peu jamais vraiment français une espagnole mais qui se revendique catalan s'il vous plaît de barcelone"
   },
   "TEDX_fr_tTcrwOjAo30_189.5": {
     "audio_filepath": "/home/data/audio/converted_audios/transcript/fr/Multilingual_TEDx/tTcrwOjAo30.wav",
@@ -31,8 +31,8 @@
     "dataset": "TEDX_fr",
     "full_dataset": "TEDX_fr",
     "text": "En fait, le sang est composé de différentes cellules, mais la molécule qui transporte l'oxygène, l'oxygène indispensable à tous les organismes vivants, qui est un peu si je prenais un exemple lié à la mécanique l'oxygène, c'est un peu le carburant que vous allez mettre dans votre véhicule.",
-    "prediction_duration": 1.84586,
-    "rtf": 0.08071,
+    "prediction_duration": 1.86463,
+    "rtf": 0.08153,
     "prediction": "in fact blood is composed of different cells but the molecule that transports oxygen the oxygen indispensable to all living organisms is a bit if i take an example related to mechanics oxygen is a bit like the fuel you put in your vehicle."
   },
   "TEDX_fr_tTcrwOjAo30_327.0": {
@@ -43,9 +43,9 @@
     "dataset": "TEDX_fr",
     "full_dataset": "TEDX_fr",
     "text": "Et de retour au laboratoire, afin de tester cette hypothèse, je m'empressai d'aller sur la plage collecter quelques centaines d'arénicoles, tout simplement pour essayer de leur collecter l'hémoglobine contenue dans leur système circulatoire, et après purification de cette molécule par des techniques de laboratoire classiques, je m'empressai d'aller transfuser des rongeurs.",
-    "prediction_duration": 3.53049,
-    "rtf": 0.13455,
-    "prediction": "et de retour au laboratoire afin de tester sa thèse je m'en prêtais d'aller sur la plage collecter quelques centaines d'arénicoles tout simplement pour essayer de leur collecter l'hémoglobine contenu dans leur système circulatoire et après purification de cette molécule par des techniques de laboratoire classiques je m'en prêtais à les transfuser des rongeurs"
+    "prediction_duration": 3.47913,
+    "rtf": 0.13259,
+    "prediction": "et de retour au laboratoire afin de tester sa thèse je m'en pressais d'aller sur la plage collecter quelques centaines d'arénicoles tout simplement pour essayer de leur collecter l'hémoglobine contenu dans leur système circulatoire et après purification de cette molécule par des techniques de laboratoire classiques je m'en pressais d'aller transfuser des rongeurs"
   },
   "TEDX_fr_zJmV2ZOVvhA_701.1": {
     "audio_filepath": "/home/data/audio/converted_audios/transcript/fr/Multilingual_TEDx/zJmV2ZOVvhA.wav",
@@ -55,8 +55,8 @@
     "dataset": "TEDX_fr",
     "full_dataset": "TEDX_fr",
     "text": "L'Europe est bien cet endroit d'où les frères écrivent : Viens seulement, il y a du boulot ici. mais pour la plupart de ceux auxquels j'ai parlé, s'ils avaient eu le choix, ils auraient fait comme les générations précédentes : ils auraient migré à l'intérieur de l'Afrique, et en particulier en Libye.",
-    "prediction_duration": 3.17675,
-    "rtf": 0.1568,
+    "prediction_duration": 3.18781,
+    "rtf": 0.15735,
     "prediction": "c'est bien cet endroit d'où les frères écrivent viens seulement il y a du boulot ici mais pour la plupart de ceux auxquels j'ai parlé s'ils avaient eu le choix ils auraient fait comme toutes les générations précédentes ils auraient migré à l'intérieur de l'afrique et en particulier en libye."
   }
 }

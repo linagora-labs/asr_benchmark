@@ -1,5 +1,7 @@
 {
   "startup_timeout": 7200,
+  "measure_memory": true,
+  "wait_idle": true,
   "backend": "vllm",
   "model": "OpenLLM-France/Luciole-8B-Audio-1.0",
   "port": 8112,
@@ -10,29 +12,8 @@
     "env",
     "-u",
     "PYTHONPATH",
-    "-u",
-    "LD_LIBRARY_PATH",
-    "-u",
-    "LIBRARY_PATH",
-    "-u",
-    "VLLM_USE_STANDALONE_COMPILE",
-    "-u",
-    "TORCH_CUDA_ARCH_LIST",
-    "-u",
-    "TRITON_CUPTI_PATH",
-    "-u",
-    "TRITON_CUDACRT_PATH",
-    "-u",
-    "TRITON_CUOBJDUMP_PATH",
-    "-u",
-    "TRITON_NVDISASM_PATH",
-    "-u",
-    "TRITON_PTXAS_PATH",
-    "-u",
-    "TRITON_CUDART_PATH",
-    "/tmp/vllm_salm/bin/python",
-    "-m",
-    "vllm.entrypoints.cli.main",
+    "HF_HUB_OFFLINE=1",
+    "~/.venvs/luciole/bin/vllm",
     "serve"
   ],
   "compute_rtf": true,
@@ -60,5 +41,71 @@
   "input_audios_paths": "",
   "device_name": "NVIDIA GB10",
   "word_timestamps": false,
-  "model_info": {}
+  "kv_cache_gb": 0.275,
+  "dtype": "bfloat16",
+  "max_model_len": 4096,
+  "max_num_seqs": 1,
+  "memory": {
+    "peaks": {
+      "load": {
+        "gpu_gb": 17.73,
+        "ram_gb": 21.1,
+        "total_gb": 37.6
+      },
+      "run": {
+        "gpu_gb": 17.43,
+        "ram_gb": 6.76,
+        "total_gb": 24.19
+      }
+    },
+    "gpu_process_matching": "pid",
+    "devices": [
+      {
+        "name": "NVIDIA GB10",
+        "memory_gb": 119.7,
+        "memory": "unified"
+      }
+    ],
+    "machine_before": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.2,
+      "ram_used_gb": 4.8
+    },
+    "machine_after": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.1,
+      "ram_used_gb": 5.7
+    },
+    "valid": true,
+    "invalid_reasons": []
+  },
+  "software": {
+    "vllm": "0.28.0"
+  },
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 22.32,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 30.14,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 38.97,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 23.52,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
 }

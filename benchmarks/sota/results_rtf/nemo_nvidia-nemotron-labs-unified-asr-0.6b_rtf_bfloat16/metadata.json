@@ -1,0 +1,92 @@
+{
+  "startup_timeout": 7200,
+  "measure_memory": true,
+  "wait_idle": true,
+  "backend": "nemo",
+  "model": "nvidia/nemotron-labs-unified-asr-0.6b",
+  "language": "fr",
+  "dtype": "bfloat16",
+  "precision_tag": "bfloat16",
+  "compute_rtf": true,
+  "vad": "false",
+  "device": "cuda",
+  "num_threads": null,
+  "decoder": "rnnt",
+  "input_manifest": "benchmarks/sota/manifest_rtf.jsonl",
+  "save_predictions": false,
+  "save_alignments": false,
+  "compute_latency": false,
+  "plot_monitoring": true,
+  "input_audios_paths": "",
+  "device_name": "NVIDIA GB10",
+  "word_timestamps": true,
+  "memory": {
+    "peaks": {
+      "load": {
+        "gpu_gb": 4.92,
+        "ram_gb": 3.67,
+        "total_gb": 5.97
+      },
+      "run": {
+        "gpu_gb": 4.27,
+        "ram_gb": 2.2,
+        "total_gb": 6.47
+      }
+    },
+    "gpu_process_matching": "pid",
+    "devices": [
+      {
+        "name": "NVIDIA GB10",
+        "memory_gb": 119.7,
+        "memory": "unified"
+      }
+    ],
+    "machine_before": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.1,
+      "ram_used_gb": 5.3,
+      "excluded_ram_gb": 0.0
+    },
+    "machine_after": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.2,
+      "ram_used_gb": 4.7,
+      "excluded_ram_gb": 3.9
+    },
+    "valid": true,
+    "invalid_reasons": []
+  },
+  "software": {
+    "torch": "2.13.0",
+    "nemo_toolkit": "3.1.0+be29ca83d"
+  },
+  "model_info": {
+    "params": 626658560
+  },
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 2.24,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 4.56,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 2.71,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 2.1,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  }
+}
