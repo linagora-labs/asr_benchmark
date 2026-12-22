@@ -65,17 +65,28 @@ benchmarks:
     endpoint: chat
     audio_placeholder: "<|audio|>"
     prompt: "Fais une transcription mot pour mot en français du contenu parlé."
-  # Needs vLLM >= 0.31; its server is started apart (launch: false), with the extra_args below
+  # Its vLLM plugin (NeMo Speech main) needs vLLM >= 0.31: served by NVIDIA's vLLM image, that the
+  # benchmark starts and stops, with on its PYTHONPATH a NeMo Speech checkout ($NEMO_FORK) and a
+  # folder ($SALM_DEPS) holding the SALM dependencies missing from the image and a dist-info that
+  # declares the plugin (vllm.general_plugins: nemo_speechlm = nemo.collections.speechlm2.vllm.salm:register).
+  # $CUFFT: a real libcufft.so.12 (the image's is a stub, and the audio features need cuFFT).
+  # The image's entrypoint must run: it enables the CUDA forward compatibility libraries.
   - backend: vllm
     model: nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B
-    launch: false
-    server: http://172.17.0.1
     port: 8118
     endpoint: chat
     prompt: "Audio transcription. Language: French. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only."
     extra_body: {chat_template_kwargs: {enable_thinking: false}}
     trust_remote_code: true
     extra_args: --max-model-len 8192 --enable-chunked-prefill --no-enable-prefix-caching --mamba-cache-mode none --mm-processor-cache-gb 0 --speculative-config {"method":"mtp","num_speculative_tokens":2} --gpu-memory-utilization 0.8
+    vllm_command:
+      - bash
+      - -c
+      - >-
+        exec docker run --rm --gpus all --ipc host --network host --user "$(id -u):$(id -g)"
+        -v "$HOME:$HOME" -e HOME="$HOME" -e HF_HUB_OFFLINE=1 -e PYTHONPATH="$NEMO_FORK:$SALM_DEPS"
+        -e LD_PRELOAD="$CUFFT" nvcr.io/nvidia/vllm:26.10.pre1-py3 vllm serve "$@"
+      - docker-vllm
   - backend: vllm
     model: mistralai/Voxtral-Mini-3B-2507
     port: 8116

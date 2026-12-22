@@ -1,9 +1,9 @@
 {
   "startup_timeout": 7200,
+  "measure_memory": true,
+  "wait_idle": true,
   "backend": "vllm",
   "model": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
-  "launch": false,
-  "server": "http://172.17.0.1",
   "port": 8118,
   "endpoint": "chat",
   "prompt": "Audio transcription. Language: French. Wording: verbatim, including fillers and repetitions. Formatting: punctuation and capitalization. Output: transcript only.",
@@ -28,36 +28,15 @@
     "0.8"
   ],
   "vllm_command": [
-    "env",
-    "-u",
-    "PYTHONPATH",
-    "-u",
-    "LD_LIBRARY_PATH",
-    "-u",
-    "LIBRARY_PATH",
-    "-u",
-    "VLLM_USE_STANDALONE_COMPILE",
-    "-u",
-    "TORCH_CUDA_ARCH_LIST",
-    "-u",
-    "TRITON_CUPTI_PATH",
-    "-u",
-    "TRITON_CUDACRT_PATH",
-    "-u",
-    "TRITON_CUOBJDUMP_PATH",
-    "-u",
-    "TRITON_NVDISASM_PATH",
-    "-u",
-    "TRITON_PTXAS_PATH",
-    "-u",
-    "TRITON_CUDART_PATH",
-    "/tmp/vllm_salm/bin/python",
-    "-m",
-    "vllm.entrypoints.cli.main",
-    "serve"
+    "bash",
+    "-c",
+    "exec docker run --rm --gpus all --ipc host --network host --user \"$(id -u):$(id -g)\" -v \"$HOME:$HOME\" -e HOME=\"$HOME\" -e HF_HUB_OFFLINE=1 -e PYTHONPATH=\"$NEMO_FORK:$SALM_DEPS\" -e LD_PRELOAD=\"$CUFFT\" nvcr.io/nvidia/vllm:26.10.pre1-py3 vllm serve \"$@\"",
+    "docker-vllm"
   ],
   "compute_rtf": true,
+  "server": "http://localhost",
   "device": "cuda",
+  "launch": true,
   "served_model_name": null,
   "request_model": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
   "gpu_memory_utilization": 0.6,
@@ -78,6 +57,75 @@
   "input_audios_paths": "",
   "device_name": "NVIDIA GB10",
   "word_timestamps": false,
+  "kv_cache_gb": 0.255,
+  "dtype": "bfloat16",
+  "max_model_len": 8192,
+  "max_num_seqs": 1,
+  "memory": {
+    "peaks": {
+      "load": {
+        "gpu_gb": 67.4,
+        "ram_gb": 0.34,
+        "total_gb": 67.42
+      },
+      "run": {
+        "gpu_gb": 64.91,
+        "ram_gb": 0.1,
+        "total_gb": 65.01
+      }
+    },
+    "gpu_process_matching": "new_since_start",
+    "devices": [
+      {
+        "name": "NVIDIA GB10",
+        "memory_gb": 119.7,
+        "memory": "unified"
+      }
+    ],
+    "machine_before": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.7,
+      "ram_used_gb": 5.7,
+      "excluded_ram_gb": 0.0
+    },
+    "machine_after": {
+      "gpu_processes": {},
+      "gpu_memory_gb": 0.0,
+      "gpu_utilization": 0.0,
+      "cpu_utilization": 0.1,
+      "ram_used_gb": 4.1,
+      "excluded_ram_gb": 0.1
+    },
+    "valid": true,
+    "invalid_reasons": []
+  },
+  "software": {
+    "vllm": "0.31.0+88641915.dev"
+  },
+  "transcription_time": {
+    "TEDX_fr": {
+      "seconds": 11.43,
+      "audio_seconds": 115.5,
+      "files": 5
+    },
+    "Voxpopuli": {
+      "seconds": 10.66,
+      "audio_seconds": 127.76,
+      "files": 5
+    },
+    "SUMM-RE": {
+      "seconds": 14.92,
+      "audio_seconds": 125.07,
+      "files": 5
+    },
+    "MLS_Facebook_french": {
+      "seconds": 9.45,
+      "audio_seconds": 100.0,
+      "files": 5
+    }
+  },
   "model_info": {
     "hf": "nvidia/NVIDIA-Nemotron-3.5-Transcribe-30B-A4B",
     "license": "openmdw-1.1",
@@ -128,52 +176,5 @@
     "task": "Multi",
     "streaming": false,
     "prompt_source": "model card's verbatim transcription prompt, with the language named (French)"
-  },
-  "dtype": "bfloat16",
-  "kv_cache_gb": 0.224,
-  "software": {
-    "python": "3.12.3",
-    "torch": "2.15.0a0+875d815502.nv26.10.72655024",
-    "vllm": "0.31.0+88641915.nv26.10.73893335",
-    "transformers": "5.17.0"
-  },
-  "memory": {
-    "source": "AudioBench speed and memory run of the same model (vLLM engine in one process, bfloat16, batch 1, max_model_len 4096, KV cache for one request, same engine options as extra_args), on an NVIDIA GB10, 2026-12-15: this server is started apart (launch: false), so the benchmark cannot measure it",
-    "peaks": {
-      "load": {
-        "gpu_gb": 67.43,
-        "ram_gb": 48.94,
-        "total_gb": 111.72
-      },
-      "run": {
-        "gpu_gb": 65.26,
-        "ram_gb": 4.93,
-        "total_gb": 70.19
-      }
-    },
-    "gpu_process_matching": "pid",
-    "devices": [
-      {
-        "name": "NVIDIA GB10",
-        "memory_gb": 119.7,
-        "memory": "unified"
-      }
-    ],
-    "machine_before": {
-      "gpu_processes": {},
-      "gpu_memory_gb": 0.0,
-      "gpu_utilization": 0.0,
-      "cpu_utilization": 0.1,
-      "ram_used_gb": 4.6
-    },
-    "machine_after": {
-      "gpu_processes": {},
-      "gpu_memory_gb": 0.0,
-      "gpu_utilization": 0.0,
-      "cpu_utilization": 0.0,
-      "ram_used_gb": 3.9
-    },
-    "valid": true,
-    "invalid_reasons": []
   }
 }
